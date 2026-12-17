@@ -57,7 +57,7 @@ export function Recommendations(props: {
       {sections.map((sec) => (
         <div key={sec.id} className="mt-5">
           <h3 className="font-display text-xl">{sec.title}</h3>
-          <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-2 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {sec.items.map(({ recipe, reason }) => (
               <div key={recipe.ref}>
                 <RecipeCard recipe={recipe} have={props.have} saved={props.saved.has(recipe.ref)} onOpen={() => props.onOpen(recipe)} />

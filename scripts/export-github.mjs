@@ -95,6 +95,15 @@ for (const rel of exported) {
   }
 }
 
+// Guard: wrangler.toml must carry the real D1 database_id. A placeholder
+// here breaks the Cloudflare deploy ("Invalid database UUID"), so fail
+// loudly instead of exporting it.
+const wrangler = readFileSync(join(root, "wrangler.toml"), "utf8");
+if (/database_id\s*=\s*"REPLACE_WITH_D1_DATABASE_ID"/.test(wrangler) || !/database_id\s*=\s*"[0-9a-f-]{36}"/.test(wrangler)) {
+  console.error("wrangler.toml database_id is missing or still the placeholder — set the real D1 database_id before exporting.");
+  process.exit(1);
+}
+
 console.log(`Export refreshed: ${out}`);
 console.log(`Files: ${exported.length}, largest: ${largest.rel} (${largest.bytes} bytes)`);
 if (dropped.length) console.log(`Excluded (binary/cache): ${dropped.join(", ")}`);

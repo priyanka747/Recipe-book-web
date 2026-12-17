@@ -91,7 +91,7 @@ export function Techniques(props: {
       <input id="technique-search" value={query} onChange={(e) => setQuery(e.target.value)}
         placeholder="Search techniques — blanch, tadka, laminating…" className="mt-4 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5 font-bold" />
       {list.length === 0 && <p className="mt-6 text-center font-bold text-[var(--dim)]">No technique matches “{query}” yet — suggest it from the enquiry form below.</p>}
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {list.map((t) => (
           <button key={t.id} type="button" onClick={() => setSelectedId(t.id)} aria-label={`${t.title} technique`}
             className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 text-left shadow-sm">

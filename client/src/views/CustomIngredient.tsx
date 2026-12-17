@@ -101,7 +101,7 @@ export function CustomIngredientModal(props: {
             <div>
               <label htmlFor="ci-cat" className={labelCls}>Department (Tier 1)</label>
               <select id="ci-cat" value={tier1} onChange={(ev) => { setTier1(ev.target.value); setTier2(groupsFor(ev.target.value, INGREDIENTS)[0] ?? ""); }} className={inputCls}>
-                {DEPARTMENTS.map((c) => <option key={c} value={c}>{c}</option>)}
+                {[...DEPARTMENTS].sort((a, b) => a.localeCompare(b)).map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div>

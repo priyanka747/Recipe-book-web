@@ -43,7 +43,7 @@ export interface Recipe {
   restMinutes: number; components: string[]; servingSuggestions: string;
 }
 
-export const EQUIPMENT = ["Oven", "Stovetop", "Air fryer", "No-cook", "Blender", "Slow cooker", "Pressure cooker", "Grill"];
+export const EQUIPMENT = ["Air fryer", "Blender", "Grill", "No-cook", "Oven", "Pressure cooker", "Slow cooker", "Stovetop"];
 export const APP_VERSION = "1.4.0-beta (build 2026-12-17)";
 
 /** Derive equipment/spice/budget/cost for library recipes from course, steps and ingredients. */
@@ -68,9 +68,9 @@ export function deriveKitchen(course: string, steps: string[], ingIds: string[],
 
 export const ING_BY_ID = new Map(INGREDIENTS.map((i) => [i.id, i]));
 export const CATEGORIES = ["Produce", "Dairy", "Pantry", "Spices", "Flours", "Herbs", "Bread", "Meat & Seafood"];
-export const COURSES = ["Starters", "Main Course", "Stir-Fry", "Breakfast", "Soups", "Salads", "Snacks", "Sides", "Breads", "Baking", "Cookies", "Cakes", "Pastries", "Pancakes", "Mug Cakes", "Desserts", "Drinks", "Sauces & Dips", "Spice Blends", "Components"];
-export const DISH_TYPES = ["Curry", "Soup", "Salad", "Sandwich / Wrap", "Pasta / Noodles", "Rice Dish", "Stir-Fry", "Grilled / Roasted", "Baked", "Cake", "Cookies", "Biscuits", "Muffins", "Energy Bars", "Loaf", "Bread", "Drink", "Dip / Sauce", "Snack", "Dessert", "Spice Blend", "Pastry", "Pancake", "Mug Cake", "Component", "Other"];
-export const REGIONS = ["South Asian", "East Asian", "Southeast Asian", "Middle Eastern", "Mediterranean", "European", "African", "Latin American", "North American", "Global"];
+export const COURSES = ["Baking", "Breads", "Breakfast", "Cakes", "Components", "Cookies", "Desserts", "Drinks", "Main Course", "Mug Cakes", "Pancakes", "Pastries", "Salads", "Sauces & Dips", "Sides", "Snacks", "Soups", "Spice Blends", "Starters", "Stir-Fry"];
+export const DISH_TYPES = ["Baked", "Biscuits", "Bread", "Cake", "Component", "Cookies", "Curry", "Dessert", "Dip / Sauce", "Drink", "Energy Bars", "Grilled / Roasted", "Loaf", "Muffins", "Mug Cake", "Other", "Pancake", "Pasta / Noodles", "Pastry", "Rice Dish", "Salad", "Sandwich / Wrap", "Snack", "Soup", "Spice Blend", "Stir-Fry"];
+export const REGIONS = ["African", "East Asian", "European", "Global", "Latin American", "Mediterranean", "Middle Eastern", "North American", "South Asian", "Southeast Asian"];
 export const POPULAR = ["tomato", "onion", "potato", "paneer", "chicken", "eggs", "rice", "spinach", "chickpeas", "cheese", "bell-pepper", "carrot", "lemon", "yogurt", "pasta", "garlic", "ginger", "peas", "avocado", "tofu"];
 export const TIME_BUCKETS = [
   { id: "all", label: "Any time" },

@@ -22,7 +22,6 @@ export function AccountView(props: {
   myCount: number; savedCount: number; haveCount: number; shoppingCount: number;
   onAuth: () => void; onSignOut: () => void; onMyRecipes: () => void; onCreate: () => void;
   onDocs: () => void;
-  onDeveloper: () => void;
   onTechniques: () => void;
   onClearHistory: () => void;
   showNotice: (m: string) => void;
@@ -104,7 +103,7 @@ export function AccountView(props: {
           </p>
         </div>
       </div>
-      <div className="mt-5 grid grid-cols-2 gap-3">
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           [`${props.myCount}`, "My recipes"],
           [`${props.savedCount}`, "Saved recipes"],
@@ -122,7 +121,6 @@ export function AccountView(props: {
         <button type="button" onClick={props.onMyRecipes} className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-3 font-extrabold">Browse recipes</button>
         <button type="button" onClick={props.onDocs} className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-3 font-extrabold">Help &amp; documentation</button>
         <button type="button" onClick={props.onTechniques} className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-3 font-extrabold">👩‍🍳 Chef's Encyclopedia</button>
-        <button type="button" onClick={props.onDeveloper} className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-3 font-extrabold">Developer API & keys</button>
         <button type="button" onClick={props.onSignOut} className="rounded-full border border-[#b3352a] bg-[var(--surface)] px-5 py-3 font-extrabold text-[#b3352a]">Sign out</button>
       </div>
       <p className="mt-4 text-sm font-bold text-[var(--dim)]">Tip: use the “My Recipes” filter on the Recipes tab to see everything you created, public and private. Public recipes appear under “Community” for everyone else.</p>

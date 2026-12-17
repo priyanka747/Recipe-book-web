@@ -232,11 +232,11 @@ export function App() {
       )}
 
       {!online && (
-        <p role="status" className="mx-auto mt-3 w-[calc(100%-2rem)] max-w-5xl rounded-2xl bg-[var(--surface2)] px-4 py-2.5 text-center text-sm font-extrabold">
+        <p role="status" className="mx-4 mt-3 rounded-2xl bg-[var(--surface2)] px-4 py-2.5 text-center text-sm font-extrabold sm:mx-6 lg:mx-10 xl:mx-14">
           You're offline — showing your saved recipes and shopping list from this device{cachedState ? ` (${cachedState.saved.length} saved, ${cachedState.shopping.length} shopping items cached)` : ""}. Changes will sync when you reconnect.
         </p>
       )}
-      <main className="mx-auto w-full max-w-5xl px-4 pb-28">
+      <main className="w-full px-4 pb-28 sm:px-6 lg:px-10 xl:px-14">
         {view === "home" && (
           <Home
             recipes={allRecipes}
@@ -250,7 +250,6 @@ export function App() {
             onAuth={() => setAuthOpen(true)}
             onAccount={() => setView("account")}
             onTechniques={() => { setTechniqueId(""); setView("techniques"); }}
-            onDeveloper={() => setView("developer")}
             shoppingIds={new Set(shopping.map((i) => i.ingredientId))}
             expiringIds={new Set(Object.entries(state.data?.inventoryExpiry ?? {}).filter(([, d]) => d && new Date(d).getTime() < Date.now() + 3 * 86400000).map(([id]) => id))}
             recFeedback={state.data?.recFeedback ?? []}
@@ -403,7 +402,6 @@ export function App() {
             onSignOut={signOut}
             onMyRecipes={() => setView("home")}
             onCreate={() => { if (requireAuth("create your own recipe")) { setEditing(null); setView("create"); } }}
-            onDeveloper={() => setView("developer")}
             onTechniques={() => { setTechniqueId(""); setView("techniques"); }}
             onClearHistory={() => { setViewedRefs([]); try { localStorage.removeItem("rb-viewed"); } catch { /* ignore */ } }}
           />
@@ -411,7 +409,7 @@ export function App() {
       </main>
 
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--surface)] pb-safe">
-        <div className="mx-auto grid max-w-5xl grid-cols-6">
+        <div className="grid w-full grid-cols-6 sm:px-6 lg:px-10 xl:px-14">
           {([
             ["home", t(lang, "recipes")],
             ["create", t(lang, "create")],
@@ -443,10 +441,16 @@ export function App() {
         className="fixed bottom-safe-offset-20 right-3 z-40 rounded-full bg-[var(--text)] px-4 py-2.5 text-sm font-extrabold text-[var(--bg)] shadow-lg">
         Report / Feedback
       </button>
-      <footer className="mx-auto w-full max-w-5xl px-4 pb-24 text-center text-xs font-bold text-[var(--dim)]">
-        <button type="button" onClick={() => setEnquiry({ preset: "" })} className="mb-2 rounded-full bg-[var(--basil)] px-5 py-2.5 text-sm font-extrabold text-white">
-          Can't find it? Suggest a missing ingredient or recipe
-        </button>
+      <footer className="w-full px-4 pb-24 text-center text-xs font-bold text-[var(--dim)] sm:px-6 lg:px-10 xl:px-14">
+        <div className="mb-2 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" onClick={() => setEnquiry({ preset: "" })} className="rounded-full bg-[var(--basil)] px-5 py-2.5 text-sm font-extrabold text-white">
+            Can't find it? Suggest a missing ingredient or recipe
+          </button>
+          <button type="button" onClick={() => setView("developer")} aria-current={view === "developer" ? "page" : undefined}
+            className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-extrabold text-[var(--text)]">
+            Developer API
+          </button>
+        </div>
         <p>MatchMyFridge · What should I cook today? Cook from what you have. No more wastage. · {APP_VERSION}</p>
         <p className="mt-1">Always double-check allergen labels against ingredients.</p>
       </footer>

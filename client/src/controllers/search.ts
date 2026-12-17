@@ -157,6 +157,10 @@ export interface RecipeFilters {
   spice?: string;
   budget?: string;
   curated?: string;
+  /** Veg / non-veg quick filter. */
+  veg?: "all" | "veg" | "nonveg";
+  /** Result ordering; "best" keeps the original search/match ranking. */
+  sort?: "best" | "match" | "quickest" | "rating" | "title" | "title-desc";
 }
 
 /** Curated collections: festival, seasonal and kids lunchbox picks by keyword/course. */
@@ -214,12 +218,19 @@ export function filterRecipes(
       if (c && !c.test(r)) continue;
     }
     if (f.savedOnly && !saved.has(r.ref)) continue;
+    if (f.veg === "veg" && r.diet !== "veg") continue;
+    if (f.veg === "nonveg" && r.diet === "veg") continue;
     const score = searchScore(r, f.query);
     if (score === null) continue;
     const m = matchOf(r, have, f.dietary);
     scored.push({ r, score, pct: m.pct, missing: m.total - m.haveCount });
   }
   scored.sort((a, b) => {
+    if (f.sort === "match") return b.pct - a.pct || a.missing - b.missing || a.r.title.localeCompare(b.r.title);
+    if (f.sort === "quickest") return a.r.time - b.r.time || b.pct - a.pct || a.r.title.localeCompare(b.r.title);
+    if (f.sort === "rating") return b.r.ratingAvg - a.r.ratingAvg || b.r.ratingCount - a.r.ratingCount || a.r.title.localeCompare(b.r.title);
+    if (f.sort === "title") return a.r.title.localeCompare(b.r.title);
+    if (f.sort === "title-desc") return b.r.title.localeCompare(a.r.title);
     if (f.query.trim()) return b.score - a.score || b.pct - a.pct;
     if (have.size) return b.pct - a.pct || a.missing - b.missing || a.r.title.localeCompare(b.r.title);
     return a.r.title.localeCompare(b.r.title);

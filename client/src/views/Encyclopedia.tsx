@@ -83,7 +83,7 @@ export function Encyclopedia(props: {
           <label htmlFor="enc-cat" className={labelCls}>Department</label>
           <select id="enc-cat" value={cat} onChange={(e) => { setCat(e.target.value); setGroup("All groups"); }} className={inputCls}>
             <option value="All">All departments</option>
-            {DEPARTMENTS.map((c) => <option key={c} value={c}>{c}</option>)}
+            {[...DEPARTMENTS].sort((a, b) => a.localeCompare(b)).map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         <div>
@@ -102,7 +102,7 @@ export function Encyclopedia(props: {
         </div>
       </div>
       <p className="mt-3 text-sm font-bold text-[var(--dim)]" aria-live="polite">{filtered.length} ingredients</p>
-      <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {filtered.slice(0, showCount).map((i) => (
           <button key={i.id} type="button" onClick={() => setSelectedId(i.id)}
             aria-label={`About ${i.name}`}
