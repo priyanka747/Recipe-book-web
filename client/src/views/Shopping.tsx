@@ -3,6 +3,8 @@ import { useMemo } from "react";
 import { api } from "../services/api";
 import { ING_BY_ID, type ShopItem, type State } from "../models/recipe";
 import { DEPARTMENTS, hierarchyOf } from "../models/hierarchy";
+import type { Recipe } from "../models/recipe";
+import { ShoppingBuilder } from "./ShoppingBuilder";
 
 /* ---------------- Shopping list ---------------- */
 export function Shopping(props: {
@@ -16,6 +18,12 @@ export function Shopping(props: {
   onAuth: () => void;
   showNotice: (m: string) => void;
   onBrowse: () => void;
+  recipes: Recipe[];
+  saved: Set<string>;
+  mealPlan: State["mealPlan"];
+  have: Set<string>;
+  namedLists: State["namedShoppingLists"];
+  addToShopping: (items: { ingredientId: string; label: string; note: string }[]) => void;
 }) {
   // Grouped by Tier 1 department (how you walk the shop); items merge by
   // canonical ingredient ID, so synonyms never duplicate a line.
@@ -67,6 +75,12 @@ export function Shopping(props: {
       {!props.account && (
         <button type="button" onClick={props.onAuth} className="mt-3 rounded-full bg-[var(--accent)] px-5 py-2.5 font-extrabold text-[var(--on-accent)]">Sign in / Sign up</button>
       )}
+      <ShoppingBuilder
+        recipes={props.recipes} saved={props.saved} mealPlan={props.mealPlan}
+        have={props.have} account={props.account} token={props.token}
+        namedLists={props.namedLists} addToShopping={props.addToShopping}
+        invalidate={props.invalidate} onAuth={props.onAuth} showNotice={props.showNotice}
+      />
       {props.items.length === 0 ? (
         <div className="mt-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
           <p className="font-display text-xl">Nothing to buy yet</p>

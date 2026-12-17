@@ -1,5 +1,8 @@
 node_modules/
 dist/
+client/dist/
+client/dist-cvm/
+server/dist/
 .space-build/
 .space-build-cvm/
 .harness/
@@ -8,9 +11,16 @@ app.db
 app.db-shm
 app.db-wal
 *.db
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 .env
 .env.*
 !.env.example
 *.log
 .DS_Store
 *.tsbuildinfo
+icon.webp
+space.json
+AGENTS.md

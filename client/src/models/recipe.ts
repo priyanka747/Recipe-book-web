@@ -5,6 +5,7 @@ import { BUILTIN_RECIPES } from "../data/recipes";
 import { MORE_RECIPES } from "../data/recipes-more";
 import { BLEND_RECIPES } from "../data/recipes-blends";
 import { REGIONAL_RECIPES } from "../data/recipes-regional";
+import { DAILY_2026_12_17_RECIPES } from "../data/recipes-daily-2026-12-17";
 export { BLEND_RECIPE_BY_INGREDIENT } from "../data/recipes-blends";
 import { deriveDietary } from "./dietary";
 import type { RightsBasis } from "./copyright";
@@ -106,7 +107,7 @@ export function deriveDishType(title: string, course: string): string {
   return "Other";
 }
 
-export const LIBRARY: Recipe[] = [...BUILTIN_RECIPES, ...MORE_RECIPES, ...BLEND_RECIPES, ...REGIONAL_RECIPES].map((r) => {
+export const LIBRARY: Recipe[] = [...BUILTIN_RECIPES, ...MORE_RECIPES, ...BLEND_RECIPES, ...REGIONAL_RECIPES, ...DAILY_2026_12_17_RECIPES].map((r) => {
   const dishType = r.dishType ?? deriveDishType(r.title, r.course);
   // Cookies and cakes get their own sections, including older library entries.
   const course = dishType === "Cookies" ? "Cookies"

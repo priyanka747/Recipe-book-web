@@ -1,0 +1,45 @@
+# MatchMyFridge — Cloudflare Pages + D1 (free pages.dev URL for testers;
+# MatchMyFridge.com is bought right before launch and added as a custom
+# domain then). Full step-by-step: README.md "Deploy on Cloudflare".
+#
+# Pages dashboard settings (Git integration):
+#   Build command:        npm run build:cloudflare
+#   Build output dir:     dist
+#   Root directory:       /  (repository root)
+#
+# BEFORE the first deploy, create the D1 database and paste its id below:
+#   Dashboard: Workers & Pages -> D1 -> Create database -> name: matchmyfridge
+#   or CLI:    npx wrangler d1 create matchmyfridge
+# then apply migrations (existing drizzle/*.sql, in order):
+#   npx wrangler d1 migrations apply matchmyfridge --remote
+# (migrations_dir below points wrangler at the existing drizzle/ folder.)
+#
+# Secrets (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET) go ONLY in the Pages
+# dashboard env vars / `wrangler pages secret put` — never in this file.
+
+name = "matchmyfridge"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-17"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "matchmyfridge"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "drizzle"
+
+[vars]
+# Public site URL for Stripe return links + sitemap (no trailing slash).
+# Tester phase: your https://matchmyfridge.pages.dev URL.
+# Launch: https://matchmyfridge.com
+SITE_URL = "https://matchmyfridge.pages.dev"
+# Display-only Premium prices (final prices not decided; Stripe price IDs
+# below are what actually charge, in test mode first).
+PREMIUM_PRICE_MONTHLY_DISPLAY = ""
+PREMIUM_PRICE_YEARLY_DISPLAY = ""
+BILLING_TRIAL_DAYS = "0"
+BILLING_GRACE_DAYS = "7"
+# Stripe TEST-mode ids/keys are set in the dashboard, not here:
+#   STRIPE_PUBLISHABLE_KEY, STRIPE_PRICE_PREMIUM_MONTHLY,
+#   STRIPE_PRICE_PREMIUM_YEARLY  (plain env vars)
+#   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET  (secrets)

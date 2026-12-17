@@ -57,6 +57,20 @@
       "when": 1797486140630,
       "tag": "0008_ingredient_hierarchy_schema_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797534636057,
+      "tag": "0009_subscriptions_and_billing_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797534636057,
+      "tag": "0010_shopping_lists_meal_plan_servings_prep_checks",
+      "breakpoints": true
     }
   ]
 }

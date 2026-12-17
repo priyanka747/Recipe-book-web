@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    "baseUrl": "..",
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "module": "ESNext",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true,
+    "paths": {
+      "@hatch/space-sdk": [
+        "cloudflare/shims/space-sdk.ts"
+      ],
+      "@hatch/space-sdk/client": [
+        "cloudflare/shims/space-sdk-client.tsx"
+      ],
+      "@hatch/space-sdk/fields": [
+        "cloudflare/shims/space-sdk-fields.ts"
+      ]
+    },
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2022",
+    "types": [
+      "@cloudflare/workers-types"
+    ],
+    "verbatimModuleSyntax": true
+  },
+  "include": [
+    "../client/src/**/*",
+    "../server/src/**/*",
+    "../cloudflare/**/*"
+  ],
+  "exclude": [
+    "vite.config.ts"
+  ]
+}

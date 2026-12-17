@@ -131,3 +131,50 @@
   (user photo uploads still accept WebP at runtime — no binary ships).
   Build-cache `*.tsbuildinfo` files removed from the export and gitignored.
   Export refreshed and secret-scanned; verified zero binary files.
+
+## 17 December 2026 — daily batch (+57 unique recipes)
+- Starting library verified at 911 recipes / 1,159 ingredients (no duplicate
+  ids/titles). Added 57 new recipes in
+  `client/src/data/recipes-daily-2026-12-17.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`; new total 968 recipes, ingredients
+  unchanged (all new recipes map to existing catalogue ids, so no new
+  ingredient entries or encyclopedia pages were needed).
+- Copyright: authored in original wording; traditional dish names and plain
+  ingredient facts only, no copied text/headnotes/photos, no brand names in
+  titles, no external source to credit. Gate `bun scripts/check-copyright.ts`
+  passes (968 checked, 0 failures); closest new-vs-existing text similarity
+  5% (8-word shingles), well under the 55% warning line.
+- Uniqueness: id/title checks against all 911 existing recipes and within
+  the batch (0 duplicates); ingredient-set Jaccard review confirmed distinct
+  dishes, not renamed variants.
+- Coverage: 19 courses (mains 16; starters/soups 4 each; snacks, breakfast,
+  salads, breads, desserts 3 each; stir-fry, sides, baking, cookies, drinks,
+  sauces, spice blends 2 each; cakes, pastries, pancakes, mug cakes 1 each)
+  across 9 regions; 43 vegetarian / 14 non-vegetarian, with eggless, vegan,
+  gluten-free, dairy-free, nut-free, mustard-free and no-onion-garlic
+  variants derived from ingredients in `dietary.ts`.
+- Sitemap/robots (`scripts/gen-sitemap.ts`) and Developer API snapshot
+  (`scripts/sync-api-data.ts`) regenerated from the public library only;
+  private recipes remain excluded from indexing.
+
+## 2026-12-17 — Cloudflare adapter, paid-ready, shopping builder, weekly planner
+
+- Deployment target added at Priyanka's request: Cloudflare Pages (free
+  pages.dev URL for testers) + advanced-mode Worker + D1, from GitHub repo
+  priyanka747/Recipe-book-web. Domain MatchMyFridge.com still to be bought
+  right before launch. No external data source added; library remains the
+  bundled catalogue (968 recipes, 1,159 ingredients), API snapshot split
+  into ~300 KB chunks under server/src/api-data/.
+- Paid-ready structure only: Free/Premium entitlements, subscriptions and
+  billing_events tables, Stripe Checkout/Portal/webhook behind Cloudflare
+  env vars (same setup pattern as her grocery project; test mode first).
+  No real keys in repo, no charges; final prices not decided and are
+  env-configurable. Keys are pasted by Priyanka into Cloudflare dashboard
+  env vars/secrets only.
+- Shopping list from recipes and weekly schedule + meal prep are computed
+  deterministically from the bundled library, the user's inventory and
+  their saved planner rows — no external source. Food-storage guidance is
+  general (cooked food fridge 3–4 days, reheat 74°C/165°F, raw marinated
+  protein within 24h).
+- GitHub export refreshed text-only via scripts/export-github.mjs with a
+  secret scan; export package.json has no @hatch/space-sdk dependency.
