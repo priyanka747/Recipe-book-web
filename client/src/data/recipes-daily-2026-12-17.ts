@@ -179,7 +179,7 @@ export const DAILY_2026_12_17_RECIPES: BuiltinRecipe[] = [
       "Char eggplant and tomatoes over a flame or under the grill, mash with potato, mustard oil and salt for the chokha. Crack each litti, pour in ghee, and eat with chokha."],
     tip: "A spoonful of water sprinkled into the sattu filling keeps it moist inside the baked shell.",
     keywords: "bihari litti chokha sattu stuffed baked eggplant mash" },
-  { id: "assamese-masor-tenga-fish-curry", title: "Assamese Masor Tenga Sour Fish Curry", cuisine: "Indian", course: "Main Course", region: "South Asian", time: 35, serves: 4, level: "Easy", diet: "nonveg", og: false, egg: false, color: "#e9a13b", dishType: "Curry",
+  { id: "assamese-masor-tenga-fish-curry", title: "Assamese Masor Tenga Sour Fish Curry", cuisine: "Assamese", course: "Main Course", region: "South Asian", time: 35, serves: 4, level: "Easy", diet: "nonveg", og: false, egg: false, color: "#e9a13b", dishType: "Curry",
     desc: "A light, lemon-sour fish curry with tomatoes and fenugreek — Assam's beloved summer plate.",
     ing: [["rohu", 600, "g, steaks"], ["tomato", 4, ""], ["lemon", 2, ""], ["fenugreek-seeds", 0.5, "tsp"], ["mustard-seeds", 0.5, "tsp"], ["turmeric", 1, "tsp"], ["green-chili", 3, ""], ["mustard-oil", 3, "tbsp"], ["coriander", 2, "tbsp, chopped"], ["salt", 1.5, "tsp"]],
     steps: ["Rub the fish with turmeric and salt, rest 10 minutes, then fry in mustard oil until golden on both sides; set aside.",

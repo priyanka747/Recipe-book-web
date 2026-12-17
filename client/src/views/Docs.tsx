@@ -424,9 +424,17 @@ export function Docs(props: {
 
         {section === "Changelog" && (<>
           <H>Changelog</H>
-          <h3 className="mt-3 font-display text-xl">17 December 2026 — daily batch: 57 new unique recipes</h3>
+          <h3 className="mt-3 font-display text-xl">17 December 2026 — Maharashtrian, Rajasthani, Bengali, Assamese & Mughlai cuisines</h3>
           <UL items={[
-            `Library grew from 911 to ${LIBRARY.length} recipes (+57 new unique dishes) with ${INGREDIENTS.length} world ingredients. Every recipe was written in original words and copyright-checked before adding — traditional dish names and plain ingredient facts only, no copied text, headnotes or photos, and no brand names in titles.`,
+            `Library grew from 968 to ${LIBRARY.length} recipes (+94 new unique dishes) and ${INGREDIENTS.length} world ingredients (+12 regional ingredients: ker berries, sangri pods, khar, elephant apple, thekera, puffed rice, banana stem, hilsa, white peas, kala masala, Bengali garam masala and papad). Every recipe was written in original words and copyright-checked before adding — traditional dish names and plain ingredient facts only, no copied text, headnotes or photos, and no brand names in titles.`,
+            "Five new cuisine collections in the Collection filter — Maharashtrian (Marathi), Rajasthani, Bengali (Bangla), Assamese and Mughlai — searchable as marathi, bangla, asamese and moghlai too. Existing dishes (kanda poha, gatte ki sabzi, aloo posto, navratan korma, masor tenga) were checked first and not duplicated or renamed.",
+            "Coverage across starters, snacks, mains, breakfast, soups, salads, sides, breads, desserts, drinks, sauces, spice blends and make-your-own components (kala masala, gorom moshla, kola khar, birista), vegetarian and non-vegetarian where authentic, with eggless, vegan, gluten-free, dairy-free, nut-free, mustard-free and no-onion-garlic variants tagged from ingredients.",
+            "Connected recipes and serving suggestions for the new cuisines: puran poli with katachi amti, dal baati with panchmel dal and churma, luchi with alur dom, khar first and tenga last in Assamese meals, biryani with burhani raita and birista.",
+            "Sitemap, search, filters and the Developer API snapshot regenerated from the public library; private recipes stay out of indexing as always.",
+          ]} />
+          <h3 className="mt-4 font-display text-xl">17 December 2026 — daily batch: 57 new unique recipes</h3>
+          <UL items={[
+            `Library grew from 911 to 968 recipes (+57 new unique dishes) with 1,159 world ingredients. Every recipe was written in original words and copyright-checked before adding — traditional dish names and plain ingredient facts only, no copied text, headnotes or photos, and no brand names in titles.`,
             "Uniqueness checked against the full library first: no duplicate names or slugs, and no renamed or near-duplicate variants — each dish has its own ingredient combination and method.",
             "Coverage rotated across starters, snacks, mains, stir-fry, breakfast, soups, salads, sides, breads, baking, cookies/biscuits, cakes and loaves, pastries, pancakes, mug cakes, desserts, drinks, sauces and spice blends, from South Asian, East and Southeast Asian, Middle Eastern, Mediterranean, European, African, Latin American and global kitchens.",
             "Dietary variants throughout — vegetarian and non-vegetarian, eggless, vegan, gluten-free, dairy-free, nut-free, mustard-free and no-onion-garlic — with tags derived from ingredients so free-from claims are never overstated.",
