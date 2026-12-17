@@ -178,3 +178,40 @@
   protein within 24h).
 - GitHub export refreshed text-only via scripts/export-github.mjs with a
   secret scan; export package.json has no @hatch/space-sdk dependency.
+
+## 17 December 2026 — Maharashtrian, Rajasthani, Bengali, Assamese, Mughlai cuisines
+
+- User request: add the five cuisines. Existing library checked first
+  (968 recipes): Maharashtrian 8, Rajasthani 2, Bengali 6, Mughlai 1,
+  Assamese 0 with masor tenga filed under Indian (retagged Assamese).
+  No dish already present was duplicated or renamed (panchmel dal was
+  caught by the copyright gate as an existing Gujarati recipe and the
+  new copy removed rather than renamed).
+- 94 new recipes authored in original wording in
+  `client/src/data/recipes-cuisines-2026-12-17.ts` (library 968 → 1,062);
+  traditional dish names and plain ingredient facts only, no external
+  recipe dataset copied, no brand names in titles. Gate:
+  `bun scripts/check-copyright.ts` passes (1,062 recipes, 1,171
+  ingredients, 0 failures; no similarity warnings involving new recipes).
+- 12 regional ingredients added to `client/src/data/ingredients-world.ts`
+  (ingredients 1,159 → 1,171): ker berries, sangri pods, khar, elephant
+  apple (ou tenga), thekera, puffed rice (muri), banana stem (posola),
+  hilsa (ilish), white peas (safed matar), kala masala, Bengali garam
+  masala (gorom moshla), papad — aliases/other-language names, origin,
+  encyclopedia note and dietary/allergen flags each; hierarchy and
+  dietary derivation pick them up automatically.
+- Five cuisine collections added to CURATED in
+  `client/src/controllers/search.ts` (Maharashtrian incl. Mumbai Street
+  Food 28, Rajasthani 19, Bengali incl. Kolkata Street Food 26,
+  Assamese 21, Mughlai 22); search aliases marathi/bangla/asamese/
+  moghlai (+ maharashtra/bengal/assam/mughal/marwari) appended to library
+  keywords via CUISINE_SEARCH_ALIASES in `client/src/models/recipe.ts`.
+  Typo-tolerant prefix matching tightened so "assamese" does not match
+  the word "a" and "mughlai" does not match mug cakes.
+- Connected components/pairings (kala masala, gorom moshla, kola khar,
+  birista ingredient links; puran poli ↔ katachi amti, dal baati ↔
+  panchmel dal/churma, luchi ↔ alur dom, khar/tenga meal order, biryani
+  ↔ burhani raita) and per-cuisine serving suggestions added.
+- Sitemap/robots and Developer API snapshot regenerated from the public
+  library only; Docs changelog, README and GitHub export updated and
+  secret-scanned.

@@ -19,7 +19,11 @@ function editDistance(a: string, b: string): number {
   return dp[a.length]![b.length]!;
 }
 function wordMatches(token: string, word: string): boolean {
-  if (word.startsWith(token) || token.startsWith(word)) return true;
+  if (word === token) return true;
+  // Prefix matches need enough letters to mean something: without this,
+  // "assamese" matched the word "a" and "mughlai" matched "mug" cakes.
+  if (token.length >= 3 && word.startsWith(token)) return true;
+  if (word.length >= 4 && token.startsWith(word)) return true;
   if (token.length >= 8) return editDistance(token, word) <= 2;
   if (token.length >= 4) return editDistance(token, word) <= 1;
   return false;
@@ -161,6 +165,11 @@ export const CURATED: { id: string; label: string; test: (r: Recipe) => boolean 
   { id: "gujarati", label: "Gujarati", test: (r) => r.cuisine === "Gujarati" },
   { id: "punjabi", label: "Punjabi", test: (r) => r.cuisine === "Punjabi" },
   { id: "south-indian", label: "South Indian", test: (r) => ["South Indian", "Kerala", "Karnataka", "Mangalore", "Chettinad", "Andhra", "Hyderabadi", "Tamil"].includes(r.cuisine) },
+  { id: "maharashtrian", label: "Maharashtrian (Marathi)", test: (r) => ["Maharashtrian", "Mumbai Street Food"].includes(r.cuisine) },
+  { id: "rajasthani", label: "Rajasthani", test: (r) => r.cuisine === "Rajasthani" },
+  { id: "bengali", label: "Bengali (Bangla)", test: (r) => ["Bengali", "Kolkata Street Food"].includes(r.cuisine) },
+  { id: "assamese", label: "Assamese", test: (r) => r.cuisine === "Assamese" },
+  { id: "mughlai", label: "Mughlai", test: (r) => r.cuisine === "Mughlai" },
   { id: "pastries", label: "Pastries (Baking)", test: (r) => r.course === "Pastries" || r.dishType === "Pastry" },
   { id: "pancakes", label: "Pancakes", test: (r) => r.course === "Pancakes" },
   { id: "mug-cakes", label: "Microwave Mug Cakes", test: (r) => r.course === "Mug Cakes" },

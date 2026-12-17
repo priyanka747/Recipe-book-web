@@ -6,6 +6,7 @@ import { MORE_RECIPES } from "../data/recipes-more";
 import { BLEND_RECIPES } from "../data/recipes-blends";
 import { REGIONAL_RECIPES } from "../data/recipes-regional";
 import { DAILY_2026_12_17_RECIPES } from "../data/recipes-daily-2026-12-17";
+import { CUISINE_2026_12_17_RECIPES } from "../data/recipes-cuisines-2026-12-17";
 export { BLEND_RECIPE_BY_INGREDIENT } from "../data/recipes-blends";
 import { deriveDietary } from "./dietary";
 import type { RightsBasis } from "./copyright";
@@ -107,7 +108,18 @@ export function deriveDishType(title: string, course: string): string {
   return "Other";
 }
 
-export const LIBRARY: Recipe[] = [...BUILTIN_RECIPES, ...MORE_RECIPES, ...BLEND_RECIPES, ...REGIONAL_RECIPES, ...DAILY_2026_12_17_RECIPES].map((r) => {
+/** Search aliases so marathi/bangla/asamese/moghlai find their cuisines. */
+export const CUISINE_SEARCH_ALIASES: Record<string, string> = {
+  Maharashtrian: " marathi maharashtra",
+  "Mumbai Street Food": " marathi maharashtrian mumbai",
+  Rajasthani: " rajasthan marwari",
+  Bengali: " bangla bengal kolkata",
+  "Kolkata Street Food": " bangla bengali kolkata",
+  Assamese: " asamese assam",
+  Mughlai: " moghlai mughal royal",
+};
+
+export const LIBRARY: Recipe[] = [...BUILTIN_RECIPES, ...MORE_RECIPES, ...BLEND_RECIPES, ...REGIONAL_RECIPES, ...DAILY_2026_12_17_RECIPES, ...CUISINE_2026_12_17_RECIPES].map((r) => {
   const dishType = r.dishType ?? deriveDishType(r.title, r.course);
   // Cookies and cakes get their own sections, including older library entries.
   const course = dishType === "Cookies" ? "Cookies"
@@ -122,7 +134,7 @@ export const LIBRARY: Recipe[] = [...BUILTIN_RECIPES, ...MORE_RECIPES, ...BLEND_
     og: r.og, egg: r.egg, color: r.color, desc: r.desc,
     ing: r.ing.map(([id, qty, unit]) => ({ id, label: ING_BY_ID.get(id)?.name ?? id, qty, unit })),
     steps: r.steps, tip: r.tip ?? "",
-    keywords: `${r.keywords ?? ""}${course === "Pastries" || /baklava|spanakopita|empanada|apple pie|almond croissant|tart|quiche|pot pie|spring roll|churro/i.test(r.title) ? " pastry pastries" : ""}${course === "Mug Cakes" ? " mug cake microwave cake microwave mug cake" : ""}${course === "Pancakes" ? " pancake pancakes" : ""}`,
+    keywords: `${r.keywords ?? ""}${CUISINE_SEARCH_ALIASES[r.cuisine] ?? ""}${course === "Pastries" || /baklava|spanakopita|empanada|apple pie|almond croissant|tart|quiche|pot pie|spring roll|churro/i.test(r.title) ? " pastry pastries" : ""}${course === "Mug Cakes" ? " mug cake microwave cake microwave mug cake" : ""}${course === "Pancakes" ? " pancake pancakes" : ""}`,
     dietary: deriveDietary({ diet: r.diet, og: r.og, egg: r.egg, course, region: r.region, ingIds: r.ing.map((i) => i[0]), explicitTags: r.tags }),
     photo: "",
     ratingAvg: 0, ratingCount: 0, myStars: 0,

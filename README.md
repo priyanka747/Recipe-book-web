@@ -604,3 +604,44 @@ pages are in the sitemap with unique SEO titles.
   sessions (wash/chop, soak/ferment, marinate, grains, components,
   portion/store, use-by), saved checklist, estimates, share/print,
   reminders. `GET /api/v1/meal-prep` added.
+
+## 17 December 2026 — five cuisines: Maharashtrian, Rajasthani, Bengali, Assamese, Mughlai
+
+- **Library: 968 → 1,062 recipes** (+94 new unique dishes in
+  `client/src/data/recipes-cuisines-2026-12-17.ts`); ingredients
+  1,159 → 1,171 (+12 regional ingredients in
+  `client/src/data/ingredients-world.ts`: ker berries, sangri pods, khar,
+  elephant apple/ou tenga, thekera, puffed rice/muri, banana stem/posola,
+  hilsa/ilish, white peas/safed matar, kala masala, Bengali garam masala,
+  papad — each with aliases, origin, encyclopedia note and dietary flags).
+- **Existing library checked first**: Maharashtrian had 8 recipes,
+  Rajasthani 2, Bengali 6, Mughlai 1, Assamese 0 (masor tenga was filed
+  under Indian and is now tagged Assamese). Dishes already present —
+  kanda poha, sabudana khichdi/vada, goda masala, bajra roti, gatte ki
+  sabzi, aloo posto, panch phoron, cholar dal, sandesh, navratan korma,
+  panchmel dal, masor tenga — were not duplicated or renamed.
+- **Collections + search aliases**: five new Collection filters
+  (Maharashtrian (Marathi) incl. Mumbai Street Food, Rajasthani,
+  Bengali (Bangla) incl. Kolkata Street Food, Assamese, Mughlai) in
+  `client/src/controllers/search.ts`; cuisine search aliases
+  (marathi/maharashtra, bangla/bengal, asamese/assam, moghlai/mughal,
+  marwari) appended to library keywords in `client/src/models/recipe.ts`.
+  Also fixed typo-tolerant prefix matching so "assamese" no longer
+  matches the word "a" and "mughlai" no longer matches mug cakes.
+- **Coverage**: Maharashtrian 28 in collection (26 veg / 2 non-veg),
+  Rajasthani 19 (17/2), Bengali 26 (20/6), Assamese 21 (14/7),
+  Mughlai 22 (9/13) — starters, snacks, mains, breakfast, soups, salads,
+  sides, breads, desserts, drinks, sauces, spice blends and components
+  (kala masala, Bengali garam masala/gorom moshla, kola khar, birista),
+  with eggless, vegan, gluten-free, dairy-free, nut-free, mustard-free
+  and no-onion-garlic variants derived from ingredients.
+- **Connected recipes + serving suggestions**: pairings in
+  `client/src/models/connected.ts` (puran poli ↔ katachi amti, dal baati
+  ↔ panchmel dal/churma/lehsun chutney, luchi/radhaballavi ↔ alur dom,
+  khar first/tenga last, biryani ↔ burhani raita/birista) and cuisine
+  serving branches in `client/src/models/serving.ts`.
+- **Copyright check before adding**: all 94 written in original wording;
+  `bun scripts/check-copyright.ts` passes (1,062 recipes, 1,171
+  ingredients, 0 failures; no similarity warnings involving new recipes).
+- Sitemap/robots and Developer API snapshot regenerated from the public
+  library; GitHub export refreshed and secret-scanned.

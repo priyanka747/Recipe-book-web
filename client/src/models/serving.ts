@@ -85,6 +85,46 @@ export function servingSuggestions(recipe: Recipe, all: Recipe[]): ServingItem[]
       item("Filter coffee", "drink", { recipeRef: "lib:filter-coffee", note: "Connected recipe" }),
       item("Curry leaves and mustard tempering", "garnish", { ingredientId: "curry-leaves" }),
     );
+  } else if (cuisine.includes("maharashtrian") || cuisine.includes("mumbai")) {
+    out.push(
+      item(glutenFree ? "Jowar bhakri or steamed rice" : "Bhakri, phulka or steamed rice", "bread-rice", glutenFree ? { recipeRef: "lib:jowar-thalipeeth" } : undefined),
+      item("Solkadhi", "drink", { recipeRef: "lib:solkadhi", note: "Connected recipe" }),
+      item("Mirchi thecha", "chutney-raita", { recipeRef: "lib:mirchi-thecha", note: "Connected recipe" }),
+      item("Khamang kakdi", "salad", { recipeRef: "lib:khamang-kakdi", note: "Connected recipe" }),
+      item("Raw onion and lemon wedges", "salad", { ingredientId: "lemon" }),
+    );
+  } else if (cuisine.includes("rajasthani")) {
+    out.push(
+      item(glutenFree ? "Bajra roti" : "Bajra roti or missi roti", "bread-rice", { recipeRef: "lib:bajra-roti", note: "Connected recipe" }),
+      item("Lehsun ki chutney", "chutney-raita", { recipeRef: "lib:lehsun-chutney", note: "Connected recipe" }),
+      item(dairyFree ? "Coconut raita" : "Plain yogurt or chaas", "drink", dairyFree ? { note: "Dairy-free alternative" } : { ingredientId: "yogurt" }),
+      item("Roasted papad", "side", { ingredientId: "papad" }),
+      item("A spoon of melted ghee on top", "garnish", dairyFree ? { note: "Skip to stay dairy-free" } : { ingredientId: "ghee" }),
+    );
+  } else if (cuisine.includes("bengali") || cuisine.includes("kolkata")) {
+    out.push(
+      item(glutenFree ? "Steamed rice" : "Steamed rice or luchi", "bread-rice", glutenFree ? { ingredientId: "rice" } : { recipeRef: "lib:luchi", note: "Connected recipe" }),
+      item("Shukto to start the meal", "side", { recipeRef: "lib:shukto", note: "Connected recipe" }),
+      item("Mishti doi to finish", "side", { recipeRef: "lib:mishti-doi", note: "Connected recipe" }),
+      item("Green chili and lemon wedge", "garnish", { ingredientId: "lemon" }),
+      item("A spoon of ghee over the rice", "garnish", dairyFree ? { note: "Skip to stay dairy-free" } : { ingredientId: "ghee" }),
+    );
+  } else if (cuisine.includes("assamese")) {
+    out.push(
+      item("Steamed rice", "bread-rice", { ingredientId: "rice" }),
+      item("Khar to start, tenga to finish", "occasion", { note: "Assamese meal order" }),
+      item("Aloo pitika", "side", { recipeRef: "lib:aloo-pitika", note: "Connected recipe" }),
+      item("Ronga saah (red tea)", "drink", { recipeRef: "lib:ronga-saah", note: "Connected recipe" }),
+      item("Lemon wedge and green chili", "garnish", { ingredientId: "lemon" }),
+    );
+  } else if (cuisine.includes("mughlai")) {
+    out.push(
+      item(glutenFree ? "Jeera rice or steamed basmati" : "Sheermal, roomali roti or naan", "bread-rice", glutenFree ? { ingredientId: "basmati-rice" } : { recipeRef: "lib:sheermal", note: "Connected recipe" }),
+      item("Burhani raita", "chutney-raita", { recipeRef: "lib:burhani-raita", note: "Connected recipe" }),
+      item("Birista and ginger juliennes", "garnish", { recipeRef: "lib:component-birista", note: "Connected recipe" }),
+      item("Shahi tukda or sheer khurma to finish", "side", { recipeRef: "lib:shahi-tukda", note: "Connected recipe" }),
+      item("Kesar badam doodh", "drink", { recipeRef: "lib:kesar-badam-doodh", note: "Connected recipe" }),
+    );
   } else if (recipe.course === "Pastries" || recipe.course === "Baking" || recipe.course === "Cakes" || recipe.course === "Cookies") {
     out.push(
       item("Fresh berries", "topping", { ingredientId: "strawberry" }),
