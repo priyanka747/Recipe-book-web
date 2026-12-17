@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+# Private recipes and account pages are never indexable:
+Disallow: /#/account
+Disallow: /#/my-recipes
+Disallow: /#/shopping
+Disallow: /#/meal-plan
+
+Sitemap: https://matchmyfridge.com/sitemap.xml

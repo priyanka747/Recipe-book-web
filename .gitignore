@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.space-build/
+.space-build-cvm/
+.harness/
+audits/
+app.db
+app.db-shm
+app.db-wal
+*.db
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.tsbuildinfo

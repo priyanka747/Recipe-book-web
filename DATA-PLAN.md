@@ -1,0 +1,133 @@
+# Data Plan
+
+## Context provenance
+- `Sign in ssignup / Real sign-in, recipes saved to account` (verbatim request; chosen over device-only sign-in in parent conversation)
+- Full spec handed off: veg/non-veg + no onion-garlic filters, warm cream/tomato red/basil green, ingredient pills with fraction+percentage match (7/9 = 78%), world ingredient list by category (Pantry, Dairy, Produce, Spices, Flours, Herbs, Bread + Meat & Seafood), worldwide recipes by course (Starters, Main Course, Stir-Fry, Baking, Drinks, Desserts, breakfast, soups, salads, snacks, sides), typo-tolerant search ("eggless vanilla cake" must find it), per-missing-ingredient "I have it" (→inventory, match updates, removed from shopping list) and "Add to shopping list" plus add-all-missing, Create Recipe saved to account, editable/deletable by owner.
+- Later addition: created recipes get Public/Private visibility (default Private, switchable on edit); public ones discoverable/searchable by everyone with creator shown and full match/check-have/shopping flows; private ones owner-only including search/matching; enforced in data layer.
+- Existing user spaces reused as source data (read-only): `~/workspace/ts-spaces/recipe-book/index.html` (390 ingredients with ids/aliases/subcategories/regions; 34 fully-written recipes with quantities/steps) and `~/workspace/ts-spaces/story-book/index.html` (641-ingredient world catalogue by the user's categories). Probed with python3 regex counts: recipe-book ING=390 across Pantry 110/Produce 90/Spices 50/Protein 34/Bread 34/Dairy 26/Herbs 23/Flours 23; RECIPES=34 (Main 21, Stir-Fry 4, Breakfast 4, Salads 2, Sides/Snacks/Starters 1 each; no Baking/Desserts/Drinks/Soups yet, no eggless vanilla cake). So this build merges both catalogues and authors the missing worldwide recipes/courses.
+
+## Tested sources
+### Prior Recipe Book + Storybook catalogues (user's own spaces)
+**Used by**: client-bundled ingredient catalogue + built-in recipe collection (static data files in client/src/data)
+**Test command**: `python3` regex extraction over both index.html files (counts above); structures: recipe-book `ING: id -> [label, category, aliases, subcategory, region]`, `RECIPES: {id,title,cuisine,course,region,time,serves,level,diet,og,egg,color,desc,ing:[[id,qty,unit]],steps,tip}`; story-book `add(cat,sub,region,"Name,Name,...")` lists.
+**Processing**: script-extract both, merge by normalized name (recipe-book ids/aliases win; story-book adds remaining world ingredients with slug ids), rename Protein→Meat & Seafood (eggs/tofu/paneer-type items kept findable via subcategory), author additional worldwide recipes in the same schema mapped to catalogue ids so match % works; validate every recipe ingredient id exists in catalogue and eggless vanilla cake is present in Baking/Desserts.
+
+### Hero illustration (generated, decorative)
+**Used by**: header/empty-state artwork only; recipe cards use per-recipe color + typographic design (100+ dishes cannot each carry a verified photo, and lookalike food photos would misrepresent dishes)
+**Source**: `media.image_gen`, drawn/illustrated style, no text; output to client/src/assets, inspected before use.
+
+## Account & data design
+- Real in-app accounts in the artifact DB: `accounts` (name, email unique, PBKDF2 password hash+salt via WebCrypto in server action — never plaintext), `sessions` (hashed random token, expiry; token kept in client localStorage and sent with actions), `user_recipes` (owner, visibility public/private default private, full recipe JSON), `inventory` (account + ingredient id), `shopping_items` (account + ingredient id/label + qty note + source recipe), `saved_recipes` (account + recipe ref).
+- Visibility enforced server-side: list/search feed returns built-ins (client) + public user recipes + viewer's own private recipes only when a valid session is presented; update/delete check ownership.
+- Browsing/search/matching open to guests with ephemeral pill selection; saving inventory/shopping/created recipes requires sign-in, and guest selections merge into the account on sign-in. No email verification/password reset (no mail channel in-artifact) — stated plainly in the sign-up UI copy.
+
+## Long-term data behavior
+- **Refresh policy**: none; built-in catalogue/recipes ship with the app, user data changes only through user actions.
+- **Growth**: user recipes/inventory/shopping rows per account; public recipes join everyone's feed.
+- **Ordering**: recipes re-rank by match % then missing count when pills selected; otherwise course/cuisine browsing order.
+- **Time semantics**: created/updated instants rendered viewer-local; recipe time is minutes, not a clock time.
+
+## Rejected approaches
+- **Tried**: relying only on the static recipe-book data as-is.
+  **Why rejected**: only 34 recipes, missing Baking/Desserts/Drinks/Soups courses and the eggless vanilla cake the user named; catalogue smaller than the 641 world list she approved.
+- **Tried**: platform viewer identity as the account.
+  **Why rejected**: gives no sign-up/sign-in experience and no per-person accounts for other people using the app, which is exactly what she asked for; in-app accounts with hashed passwords deliver it.
+
+## 17 December 2026 expansion provenance
+- 351 additional recipes authored for this expansion in the existing schema,
+  mapped to the 671-ingredient catalogue; no external recipe dataset copied.
+  Total library 584. Uniqueness: title/slug checks against the full library
+  plus ingredient-set similarity review; near-identical baked variants were
+  differentiated by ingredients/method.
+- Dietary tags derived from ingredients in `client/src/models/dietary.ts`
+  (conservative; coconut = tree nut, oats = gluten risk, unknown/custom
+  ingredients drop free-from claims). Nutrition/cost figures are estimates.
+- User photos/screenshots are user-supplied, validated (JPEG/PNG/WebP,
+  size-capped, resized) and stored with the recipe/report.
+- Email verification/reset tokens are generated and hashed; sending requires
+  a mail service configured at deployment (not configured in this beta).
+- Feedback, comments, follows, households, versions, tester/plan flags added
+  in migration 0004. Parked by user decision: domain/deployment setup,
+  Google/Apple sign-in, grocery integration, premium payments.
+
+## 17 December 2026 copyright/regions/API expansion provenance
+- 291 additional recipes authored in original wording (library 620 → 911;
+  ingredients 682 → 721): Gujarati/Punjabi/South Indian coverage incl. Dal
+  Dhokli, 43 connected component recipes (batters, doughs, pastry sheet,
+  paneer, pastes, sauces…), Pastries 39, Pancakes 34, Microwave Mug Cakes 31,
+  and a gluten-free + eggless + dairy-free flavour range. No external recipe
+  dataset copied; traditional dish names/ingredient facts only, methods in
+  our own words. Gate: `bun scripts/check-copyright.ts`.
+- Decision recorded: keep building our own library; do not scrape, copy or
+  license competitor libraries (SuperCook, BigOven, Edamam, Spoonacular,
+  Tarla Dalal, Tasty). At least 50 unique original recipes daily.
+- Chef's Encyclopedia technique pages (46) and serving suggestions authored
+  in original wording. Recommendation engine is an in-app scoring model
+  (controller layer), no external AI service.
+- Developer API snapshot (`server/src/api-data.ts`) is generated from the
+  public library only by `scripts/sync-api-data.ts`; API keys stored hashed.
+
+## 17 December 2026 rename to MatchMyFridge
+- Product name locked: **MatchMyFridge**; domain **MatchMyFridge.com**
+  (looked available in the check reported in chat; buy right before launch,
+  not bought in this edit). Tagline: "What should I cook today? Cook from
+  what you have. No more wastage."
+- Renamed everywhere user-facing: website title/meta/SEO (word "App"
+  removed), logo/header/footer, documentation/help, developer API docs
+  (new API keys use the `mmf_` prefix; existing hashed keys keep working),
+  enquiry, beta-tester text, sitemap/robots (base
+  `https://matchmyfridge.com`), README and the GitHub export
+  (`~/workspace/exports/recipe-book-web`, secret-scanned, ready to push to
+  `priyanka747/Recipe-book-web`; repository name unchanged).
+- Brief description shipped in meta/Help/README: ingredient match ranking
+  (7/9, 78%), 49 dietary restrictions together, deep eggless baking,
+  shopping-list / I-have-it, make-it-yourself components, Ingredient and
+  Chef's Encyclopedia, private/public recipes, smart recommendations.
+- Historical provenance above keeps the former working name where it
+  describes earlier builds and source spaces.
+
+## 17 December 2026 — 195-country ingredient audit
+- Internal audit method only (not a site grouping): 193 UN members +
+  Vatican City + Palestine, Taiwan/Kosovo culinary coverage noted.
+  Signature ingredients matched by name/alias against the 721 catalogue;
+  438 unique missing ingredients added (new total 1,159) in
+  `client/src/data/ingredients-world.ts`, in the existing eight categories
+  with subcategory, aliases/other-language names, origin/home regions,
+  dietary/allergen flags folded into `client/src/models/dietary.ts`, and
+  encyclopedia origin/flavour/uses facts. No duplicates or aliases
+  re-added; no brand names; original wording throughout. Specific
+  ingredients formerly aliases of generic entries (camembert, gorgonzola,
+  emmental, cod, tilapia, habanero, pigeon peas, navy beans, soybeans,
+  foxtail millet, fufu flour) became their own entries and the generic
+  alias was removed. Sitemap/robots and API snapshot regenerated;
+  documentation and GitHub export updated and secret-scanned.
+
+## 17 December 2026 — 3-tier hierarchy + essential schema fields
+- `client/src/models/hierarchy.ts` maps all 1,159 ingredients (0 unmapped)
+  to Tier 1 department (Produce 337; Grains, Legumes & Pasta 263; Spices,
+  Herbs & Seasonings 125; Proteins 102; Dairy & Alternatives 87;
+  Condiments & Sauces 86; Baking & Sweeteners 53; Nuts & Seeds 40; Canned,
+  Jarred & Frozen 36; Oils, Fats & Vinegars 30) and 58 Tier 2 functional
+  groups, with canonical_name/synonyms, pantry_staple_tier (0:6, 1:180,
+  2:973), substitution_group_id (46 groups, 487 ingredients) and
+  default_unit_type (weight 626, count 430, volume 103). Butter/ghee under
+  Oils, Fats & Vinegars with dietary flags unchanged. Old category names
+  remain search aliases. UI: department chips + group sub-filter,
+  encyclopedia breadcrumb/filters, shopping list by department, custom
+  ingredient creation by hierarchy. Weighted matchOf (Tier 0 assumed,
+  Tier 1 half weight labelled staple, Tier 2 full) with dietary-safe swap
+  offers and accept-swap updating check-have/shopping. dietary_flags[]
+  derived in dietary.ts from the 49-restriction classification sets.
+  SQL migration 0008 adds the fields to custom_ingredients; API snapshot
+  returns them for every ingredient. Docs/README/export updated.
+
+## 17 December 2026 — text-only SVG hero (no binary files)
+- User chose option 2: replaced the photographic `client/src/assets/hero.webp`
+  with a hand-authored inline SVG/CSS hero (`client/src/views/HeroArt.tsx`,
+  warm cream / tomato red / basil green / turmeric: curry bowl, flatbreads,
+  tomatoes, basil, spice bowls) so the GitHub export contains only text
+  files and everything pushes together with nothing skipped. hero.webp
+  deleted from source and export; `*.webp` module declaration removed
+  (user photo uploads still accept WebP at runtime — no binary ships).
+  Build-cache `*.tsbuildinfo` files removed from the export and gitignored.
+  Export refreshed and secret-scanned; verified zero binary files.

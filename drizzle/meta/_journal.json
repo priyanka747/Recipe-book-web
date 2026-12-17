@@ -1,0 +1,62 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797479924205,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797479924205,
+      "tag": "0002_accounts_recipes_inventory_shopping",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797481277961,
+      "tag": "0003_dietary_ratings_reports_planner_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797481544475,
+      "tag": "0004_feedback_comments_households_versions",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797481745863,
+      "tag": "0005_enquiry_suggestions",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797481745863,
+      "tag": "0006_custom_ingredients",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797483732519,
+      "tag": "0007_api_keys_and_recommendation_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1797486140630,
+      "tag": "0008_ingredient_hierarchy_schema_fields",
+      "breakpoints": true
+    }
+  ]
+}
