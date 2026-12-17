@@ -389,7 +389,7 @@ export function Planner(props: {
                 {date === dateKey(0) ? "Today · " : ""}{dateLabel(date)}
               </span>
             </h2>
-            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            <div className="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
               {SLOTS.map((slot) => {
                 const entry = props.mealPlan.find((m) => m.date === date && m.slot === slot);
                 const recipe = entry ? byRef.get(entry.recipeRef) : undefined;

@@ -424,7 +424,13 @@ export function Docs(props: {
 
         {section === "Changelog" && (<>
           <H>Changelog</H>
-          <h3 className="mt-3 font-display text-xl">17 December 2026 — Indian sweets &amp; desserts (mithai)</h3>
+          <h3 className="mt-3 font-display text-xl">17 December 2026 — full-width layout, header sign-in, footer Developer API</h3>
+          <UL items={[
+            "Sign in now sits in the header next to the MatchMyFridge name; the Developer API option lives in the footer only.",
+            "The page now uses the full width on tablet and desktop (comfortable side padding, extra grid columns for encyclopedias and the meal planner). All recipe filters — search, sort, veg/non-veg, source, category, cuisine, collection, dish type, time, dietary restrictions, equipment, difficulty, spice and budget — live in a left sidebar on tablet/desktop and a left drawer behind a Filters button on phone, with an active-filter count and Clear all. Every dropdown list (sort, category, cuisine, collection, dish type, time, equipment and the rest) is alphabetical A–Z, and sorting includes Name A–Z and Name Z–A.",
+            "Paneer Butter Masala fixed: cashews are now in the ingredient list and method, matching its tomato-cashew gravy description, so it is no longer tagged nut-free.",
+          ]} />
+          <h3 className="mt-4 font-display text-xl">17 December 2026 — Indian sweets &amp; desserts (mithai)</h3>
           <UL items={[
             `Library grew from 1,062 to ${LIBRARY.length} recipes (+84 new Indian sweets) and ${INGREDIENTS.length} world ingredients (+5 sweet ingredients: black rice, ash gourd, sugar palm fruit, milk powder and chhena). Dish names came from the Wikipedia list of Indian sweets and desserts; every recipe was written in original words and copyright-checked before adding — names and plain ingredient facts only, no copied text or photos.`,
             "North, East, South, West and pan-Indian mithai: kaju katli, motichoor laddu, ras malai, cham cham, chhena poda, ada pradhaman, obbattu, bebinca, anarsa, patoleo and more. Sweets already in the library (gulab jamun, jalebi, falooda, mysore pak, shrikhand…) were checked first and not duplicated. Ingredients stay in the code catalogue, as before.",

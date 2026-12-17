@@ -1,5 +1,5 @@
 // VIEW layer: presentational React components only — data and actions arrive via props.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { COMMON_DIETARY, COURSES, DIETARY, DIETARY_GROUPS, DISH_TYPES, EQUIPMENT, INGREDIENTS, ING_BY_ID, POPULAR, REGIONS, TIME_BUCKETS, type Ingredient, type Recipe, type State } from "../models/recipe";
 import { t, type Lang } from "../models/i18n";
 import { CURATED, filterRecipes, matchOf } from "../controllers/search";
@@ -29,7 +29,6 @@ export function Home(props: {
   onSuggest: (preset: string) => void;
   onEncyclopedia: (id: string) => void;
   onTechniques: () => void;
-  onDeveloper: () => void;
   shoppingIds: Set<string>;
   expiringIds: Set<string>;
   recFeedback: { recipeRef: string; signal: string }[];
@@ -62,6 +61,15 @@ export function Home(props: {
   const [spice, setSpice] = useState("All");
   const [budget, setBudget] = useState("All");
   const [curated, setCurated] = useState("all");
+  const [veg, setVeg] = useState<"all" | "veg" | "nonveg">("all");
+  const [sort, setSort] = useState<"best" | "match" | "quickest" | "rating" | "title" | "title-desc">("best");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFiltersOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [filtersOpen]);
   const [listening, setListening] = useState(false);
   const [showCount, setShowCount] = useState(48);
   const [pickerOpen, setPickerOpen] = useState(true);
@@ -71,8 +79,8 @@ export function Home(props: {
   const [ingShow, setIngShow] = useState(90);
 
   const filtered = useMemo(
-    () => filterRecipes(props.recipes, props.have, props.saved, { query, source, dietary, course, dishType, timeBucket, region, savedOnly, equipment, difficulty, spice, budget, curated }),
-    [props.recipes, props.have, props.saved, query, source, dietary, course, dishType, timeBucket, region, savedOnly, equipment, difficulty, spice, budget, curated],
+    () => filterRecipes(props.recipes, props.have, props.saved, { query, source, dietary, course, dishType, timeBucket, region, savedOnly, equipment, difficulty, spice, budget, curated, veg, sort }),
+    [props.recipes, props.have, props.saved, query, source, dietary, course, dishType, timeBucket, region, savedOnly, equipment, difficulty, spice, budget, curated, veg, sort],
   );
 
   const allIngredients = useMemo<Ingredient[]>(() => [
@@ -108,6 +116,210 @@ export function Home(props: {
   const toggleChip = (active: boolean) =>
     `shrink-0 rounded-full border px-3.5 py-2 text-sm font-extrabold ${active ? "border-[var(--basil)] bg-[var(--basil-bg)] text-[var(--basil)]" : "border-[var(--border)] bg-[var(--surface)] text-[var(--dim)]"}`;
 
+  const activeFilterCount =
+    (query.trim() ? 1 : 0) + (source !== "all" ? 1 : 0) + (savedOnly ? 1 : 0) +
+    dietary.size + (course !== "All" ? 1 : 0) + (dishType !== "All" ? 1 : 0) +
+    (timeBucket !== "all" ? 1 : 0) + (region !== "All" ? 1 : 0) +
+    (curated !== "all" ? 1 : 0) + (equipment !== "All" ? 1 : 0) +
+    (difficulty !== "All" ? 1 : 0) + (spice !== "All" ? 1 : 0) +
+    (budget !== "All" ? 1 : 0) + (veg !== "all" ? 1 : 0);
+  const clearAllFilters = () => {
+    setQuery(""); setSource("all"); setSavedOnly(false); setDietary(new Set());
+    setCourse("All"); setDishType("All"); setTimeBucket("all"); setRegion("All");
+    setCurated("all"); setEquipment("All"); setDifficulty("All"); setSpice("All");
+    setBudget("All"); setVeg("all"); setSort("best"); setShowCount(48);
+  };
+  const filterHeading = "text-base font-black";
+  const renderFilters = (idPrefix: string) => (
+    <div className="space-y-5">
+      <div className="flex items-center gap-2">
+        <h2 className="font-display text-2xl">Filters</h2>
+        {activeFilterCount > 0 && (
+          <span className="rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-xs font-black text-[var(--on-accent)]" aria-live="polite">
+            {activeFilterCount} active
+          </span>
+        )}
+        <button type="button" onClick={clearAllFilters} disabled={activeFilterCount === 0 && sort === "best"}
+          className="ml-auto text-sm font-extrabold text-[var(--accent)] underline disabled:cursor-not-allowed disabled:text-[var(--dim)] disabled:no-underline">
+          Clear all
+        </button>
+      </div>
+
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-recipe-search`}>Search recipes</label>
+        <input id={`${idPrefix}-recipe-search`} value={query}
+          onChange={(e) => { setQuery(e.target.value); setShowCount(48); }}
+          placeholder={L("searchRecipes")} className={`${inputCls} !rounded-full`} />
+      </div>
+
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-sort`}>Sort by</label>
+        <select id={`${idPrefix}-sort`} value={sort}
+          onChange={(e) => { setSort(e.target.value as typeof sort); setShowCount(48); }} className={inputCls}>
+          <option value="best">Best match</option>
+          <option value="match">Highest match %</option>
+          <option value="title">Name A–Z</option>
+          <option value="title-desc">Name Z–A</option>
+          <option value="quickest">Quickest first</option>
+          <option value="rating">Top rated</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend className={filterHeading}>Veg / Non-veg</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {([["all", "All"], ["veg", "● Veg"], ["nonveg", "● Non-veg"]] as const).map(([v, label]) => (
+            <button key={v} type="button" aria-pressed={veg === v}
+              onClick={() => { setVeg(v); setShowCount(48); }}
+              className={`${chip(veg === v)} ${v === "veg" && veg !== v ? "!text-[#2f7d3b]" : ""} ${v === "nonveg" && veg !== v ? "!text-[#b3352a]" : ""}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend className={filterHeading}>Source</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {([["all", "All recipes"], ["mine", "My Recipes"], ["library", "Library"], ["community", "Community"]] as [SourceFilter, string][]).map(([v, label]) => (
+            <button key={v} type="button" aria-pressed={source === v}
+              onClick={() => { setSource(v); setShowCount(48); }} className={chip(source === v)}>{label}</button>
+          ))}
+          <button type="button" aria-pressed={savedOnly}
+            onClick={() => { setSavedOnly(!savedOnly); setShowCount(48); }} className={toggleChip(savedOnly)}>♥ Saved</button>
+        </div>
+      </fieldset>
+
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-course`}>Category / course</label>
+        <select id={`${idPrefix}-course`} value={course}
+          onChange={(e) => { setCourse(e.target.value); setShowCount(48); }} className={inputCls}>
+          <option value="All">All categories</option>
+          {COURSES.map((c) => <option key={c} value={c}>{c}</option>)}
+        </select>
+      </div>
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-region`}>Cuisine / region</label>
+        <select id={`${idPrefix}-region`} value={region}
+          onChange={(e) => { setRegion(e.target.value); setShowCount(48); }} className={inputCls}>
+          <option value="All">All regions</option>
+          {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+        </select>
+      </div>
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-collection`}>Collection</label>
+        <select id={`${idPrefix}-collection`} value={curated}
+          onChange={(e) => { setCurated(e.target.value); setShowCount(48); }} className={inputCls}>
+          <option value="all">All collections</option>
+          {CURATED.filter((c) => c.id !== "all").sort((a, b) => a.label.localeCompare(b.label)).map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+        </select>
+      </div>
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-dish-type`}>Dish type</label>
+        <select id={`${idPrefix}-dish-type`} value={dishType}
+          onChange={(e) => { setDishType(e.target.value); setShowCount(48); }} className={inputCls}>
+          <option value="All">All dish types</option>
+          {DISH_TYPES.map((d) => <option key={d} value={d}>{d}</option>)}
+        </select>
+      </div>
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-time`}>Time</label>
+        <select id={`${idPrefix}-time`} value={timeBucket}
+          onChange={(e) => { setTimeBucket(e.target.value); setShowCount(48); }} className={inputCls}>
+          <option value="all">Any time</option>
+          {TIME_BUCKETS.filter((t) => t.id !== "all").sort((a, b) => a.label.localeCompare(b.label)).map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+        </select>
+      </div>
+
+      <fieldset>
+        <legend className={filterHeading}>{L("dietary")}</legend>
+        {dietary.size > 0 && (
+          <p className="mt-1 text-xs font-black text-[var(--basil)]" aria-live="polite">
+            {dietary.size} selected — all must match
+          </p>
+        )}
+        <div className="mt-2 flex flex-wrap gap-2">
+          {COMMON_DIETARY.map((id) => {
+            const def = DIETARY.find((d) => d.id === id);
+            if (!def) return null;
+            return (
+              <button key={id} type="button" aria-pressed={dietary.has(id)} title={def.hint}
+                onClick={() => { toggleDietary(id); setShowCount(48); }} className={toggleChip(dietary.has(id))}>
+                {dietary.has(id) ? "✓ " : ""}{def.label}
+              </button>
+            );
+          })}
+          <button type="button" aria-expanded={dietaryOpen} onClick={() => setDietaryOpen(!dietaryOpen)} className={chip(dietaryOpen)}>
+            {L("moreDietary")} {dietaryOpen ? "▴" : "▾"}
+          </button>
+        </div>
+        {dietaryOpen && (
+          <div className="mt-3 space-y-3">
+            {DIETARY_GROUPS.map((group) => (
+              <fieldset key={group}>
+                <legend className="text-xs font-black uppercase tracking-wide text-[var(--dim)]">{group}</legend>
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  {DIETARY.filter((d) => d.group === group).map((def) => (
+                    <button key={def.id} type="button" aria-pressed={dietary.has(def.id)} title={def.hint}
+                      onClick={() => { toggleDietary(def.id); setShowCount(48); }} className={toggleChip(dietary.has(def.id))}>
+                      {dietary.has(def.id) ? "✓ " : ""}{def.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+            <p className="text-xs font-bold text-[var(--dim)]">Free-from tags are worked out from each recipe's ingredients, so a recipe is never labelled safe when it contains the ingredient. Coconut counts as a nut here. Always check the ingredient list if you have an allergy.</p>
+          </div>
+        )}
+      </fieldset>
+
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-equipment`}>Equipment</label>
+        <select id={`${idPrefix}-equipment`} value={equipment}
+          onChange={(e) => { setEquipment(e.target.value); setShowCount(48); }} className={inputCls}>
+          <option value="All">Any equipment</option>
+          {EQUIPMENT.map((e) => <option key={e} value={e}>{e}</option>)}
+        </select>
+      </div>
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-difficulty`}>Difficulty</label>
+        <select id={`${idPrefix}-difficulty`} value={difficulty}
+          onChange={(e) => { setDifficulty(e.target.value); setShowCount(48); }} className={inputCls}>
+          <option value="All">Any level</option>
+          {["Easy", "Hard", "Medium"].map((d) => <option key={d} value={d}>{d}</option>)}
+        </select>
+      </div>
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-spice`}>Spice level</label>
+        <select id={`${idPrefix}-spice`} value={spice}
+          onChange={(e) => { setSpice(e.target.value); setShowCount(48); }} className={inputCls}>
+          <option value="All">Any spice</option>
+          <option value="hot">Hot</option>
+          <option value="medium">Medium</option>
+          <option value="mild">Mild</option>
+          <option value="none">No spice</option>
+        </select>
+      </div>
+      <div>
+        <label className={labelCls} htmlFor={`${idPrefix}-budget`}>Budget</label>
+        <select id={`${idPrefix}-budget`} value={budget}
+          onChange={(e) => { setBudget(e.target.value); setShowCount(48); }} className={inputCls}>
+          <option value="All">Any budget</option>
+          <option value="budget">Budget</option>
+          <option value="everyday">Everyday</option>
+          <option value="splurge">Splurge</option>
+        </select>
+      </div>
+
+      {activeFilterCount > 0 && (
+        <button type="button" onClick={clearAllFilters}
+          className="w-full rounded-full border border-[var(--accent)] py-2.5 font-extrabold text-[var(--accent)]">
+          Clear all filters ({activeFilterCount})
+        </button>
+      )}
+    </div>
+  );
+
   return (
     <div>
       <header className="pt-safe">
@@ -119,33 +331,10 @@ export function Home(props: {
             <circle cx="17.5" cy="20" r="3" fill="#e9a13b" />
             <path d="M29 18h4M29 23h4" stroke="#d64533" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
-          <div className="leading-tight">
+          <div className="min-w-0 flex-1 leading-tight">
             <p className="font-display text-xl">MatchMy<span className="text-[var(--accent)]">Fridge</span></p>
             <p className="text-xs font-extrabold text-[var(--dim)]">What should I cook today? Cook from what you have. No more wastage.</p>
           </div>
-        </div>
-        <div className="relative mt-3 overflow-hidden rounded-3xl border border-[var(--border)]">
-          <HeroArt />
-          <div className="relative flex min-h-44 flex-col justify-center p-5 sm:min-h-56 sm:p-7">
-            <div className="max-w-[72%] rounded-3xl bg-[#fff6e9]/85 p-4 backdrop-blur-[2px] sm:max-w-md sm:p-5">
-              <h1 className="font-display text-3xl leading-tight text-[#2b1d16] sm:text-4xl">{L("heroTitle")}</h1>
-              <p className="mt-1.5 text-sm font-bold text-[#7a5f52]">{L("heroSub")}</p>
-              <div className="mt-3 flex flex-wrap gap-2" aria-hidden>
-                <span className="rounded-full bg-[#d64533] px-3 py-1 text-xs font-black text-white">7/9 · 78% match</span>
-                <span className="rounded-full bg-[#2f7d3b] px-3 py-1 text-xs font-black text-white">No more wastage</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="mt-3 flex items-center gap-2">
-          <label className="sr-only" htmlFor="recipe-search">Search recipes</label>
-          <input
-            id="recipe-search"
-            value={query}
-            onChange={(e) => { setQuery(e.target.value); setShowCount(48); }}
-            placeholder={L("searchRecipes")}
-            className={`${inputCls} flex-1 !rounded-full !py-3 shadow-sm`}
-          />
           {props.account ? (
             <button type="button" onClick={props.onAccount} aria-label={`My account, signed in as ${props.account.name}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--basil)] text-base font-black text-white">
               {props.account.name.charAt(0).toUpperCase()}
@@ -156,10 +345,40 @@ export function Home(props: {
             </button>
           )}
         </div>
+        <div className="relative mt-3 overflow-hidden rounded-3xl border border-[var(--border)]">
+          <HeroArt />
+          <div className="relative flex min-h-44 flex-col justify-center p-5 sm:min-h-56 sm:p-7">
+            <div className="max-w-[72%] rounded-3xl bg-[#fff6e9]/85 p-4 backdrop-blur-[2px] sm:max-w-md sm:p-5 lg:max-w-2xl">
+              <h1 className="font-display text-3xl leading-tight text-[#2b1d16] sm:text-4xl">{L("heroTitle")}</h1>
+              <p className="mt-1.5 text-sm font-bold text-[#7a5f52]">{L("heroSub")}</p>
+              <div className="mt-3 flex flex-wrap gap-2" aria-hidden>
+                <span className="rounded-full bg-[#d64533] px-3 py-1 text-xs font-black text-white">7/9 · 78% match</span>
+                <span className="rounded-full bg-[#2f7d3b] px-3 py-1 text-xs font-black text-white">No more wastage</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </header>
 
+      <div className="mt-5 md:flex md:items-start md:gap-5">
+        <aside aria-label="Recipe filters"
+          className="sticky top-4 hidden max-h-[calc(100dvh-2rem)] w-72 shrink-0 overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 md:block lg:w-80">
+          {renderFilters("sidebar")}
+        </aside>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2 md:hidden">
+            <button type="button" onClick={() => setFiltersOpen(true)} aria-haspopup="dialog" aria-expanded={filtersOpen}
+              className="rounded-full bg-[var(--text)] px-5 py-2.5 font-extrabold text-[var(--bg)]">
+              ☰ Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+            </button>
+            {activeFilterCount > 0 && (
+              <button type="button" onClick={clearAllFilters} className="text-sm font-extrabold text-[var(--accent)] underline">Clear all</button>
+            )}
+            <span className="ml-auto text-sm font-bold text-[var(--dim)]">{filtered.length} {L("recipesCount")}</span>
+          </div>
+
       {/* Ingredient picker */}
-      <section aria-label="Ingredients you have" className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4">
+      <section aria-label="Ingredients you have" className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 md:mt-0">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-xl">{L("ingredientsYouHave")}</h2>
           <div className="flex items-center gap-2">
@@ -204,10 +423,6 @@ export function Home(props: {
             <button type="button" onClick={props.onTechniques}
               className="mt-2 mr-2 rounded-full bg-[var(--text)] px-4 py-2 text-sm font-extrabold text-[var(--bg)]">
               👩‍🍳 Chef's Encyclopedia
-            </button>
-            <button type="button" onClick={props.onDeveloper}
-              className="mt-2 mr-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-extrabold">
-              Developer API
             </button>
             <button type="button" onClick={() => { if (!props.account) props.onAuth(); else setCreateIngOpen(true); }}
               className="mt-2 rounded-full border border-[var(--basil)] px-4 py-2 text-sm font-extrabold text-[var(--basil)]">
@@ -269,128 +484,6 @@ export function Home(props: {
         )}
       </section>
 
-      {/* Filters */}
-      <section aria-label="Recipe filters" className="mt-5 space-y-3">
-        <div className="flex flex-wrap gap-2 pb-1" aria-label="Recipe source">
-          {([["all", "All recipes"], ["mine", "My Recipes"], ["library", "Library"], ["community", "Community"]] as [SourceFilter, string][]).map(([v, label]) => (
-            <button key={v} type="button" aria-pressed={source === v} onClick={() => setSource(v)} className={chip(source === v)}>{label}</button>
-          ))}
-          <button type="button" aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)} className={toggleChip(savedOnly)}>♥ Saved</button>
-        </div>
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-black">{L("dietary")}</span>
-            {dietary.size > 0 && (
-              <>
-                <span className="rounded-full bg-[var(--basil)] px-2.5 py-0.5 text-xs font-black text-white" aria-live="polite">
-                  {dietary.size} selected — all must match
-                </span>
-                <button type="button" onClick={() => setDietary(new Set())} className="text-sm font-extrabold text-[var(--accent)] underline">{L("clearAll")}</button>
-              </>
-            )}
-          </div>
-          <div className="mt-2 flex flex-wrap gap-2" aria-label="Common dietary filters">
-            {COMMON_DIETARY.map((id) => {
-              const def = DIETARY.find((d) => d.id === id);
-              if (!def) return null;
-              return (
-                <button key={id} type="button" aria-pressed={dietary.has(id)} title={def.hint} onClick={() => toggleDietary(id)} className={toggleChip(dietary.has(id))}>
-                  {dietary.has(id) ? "✓ " : ""}{def.label}
-                </button>
-              );
-            })}
-            <button type="button" aria-expanded={dietaryOpen} onClick={() => setDietaryOpen(!dietaryOpen)} className={chip(dietaryOpen)}>
-              {L("moreDietary")} {dietaryOpen ? "▴" : "▾"}
-            </button>
-          </div>
-          {dietaryOpen && (
-            <div className="mt-3 space-y-3">
-              {DIETARY_GROUPS.map((group) => (
-                <fieldset key={group}>
-                  <legend className="text-xs font-black uppercase tracking-wide text-[var(--dim)]">{group}</legend>
-                  <div className="mt-1.5 flex flex-wrap gap-2">
-                    {DIETARY.filter((d) => d.group === group).map((def) => (
-                      <button key={def.id} type="button" aria-pressed={dietary.has(def.id)} title={def.hint} onClick={() => toggleDietary(def.id)} className={toggleChip(dietary.has(def.id))}>
-                        {dietary.has(def.id) ? "✓ " : ""}{def.label}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-              ))}
-              <p className="text-xs font-bold text-[var(--dim)]">Free-from tags are worked out from each recipe's ingredients, so a recipe is never labelled safe when it contains the ingredient. Coconut counts as a nut here. Always check the ingredient list if you have an allergy.</p>
-            </div>
-          )}
-        </div>
-        <div className="flex flex-wrap gap-2 pb-1" aria-label="Recipe category">
-          {["All", ...COURSES].map((c) => (
-            <button key={c} type="button" aria-pressed={course === c} onClick={() => setCourse(c)} className={chip(course === c)}>{c === "All" ? "All categories" : c}</button>
-          ))}
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          <div>
-            <label htmlFor="dish-type" className={labelCls}>Dish type</label>
-            <select id="dish-type" value={dishType} onChange={(e) => setDishType(e.target.value)} className={inputCls}>
-              <option value="All">All dish types</option>
-              {DISH_TYPES.map((d) => <option key={d} value={d}>{d}</option>)}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="time-filter" className={labelCls}>Time</label>
-            <select id="time-filter" value={timeBucket} onChange={(e) => setTimeBucket(e.target.value)} className={inputCls}>
-              {TIME_BUCKETS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="region-filter" className={labelCls}>Cuisine / region</label>
-            <select id="region-filter" value={region} onChange={(e) => setRegion(e.target.value)} className={inputCls}>
-              <option value="All">All regions</option>
-              {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
-            </select>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-          <div>
-            <label htmlFor="curated-filter" className={labelCls}>Collection</label>
-            <select id="curated-filter" value={curated} onChange={(e) => setCurated(e.target.value)} className={inputCls}>
-              {CURATED.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="equipment-filter" className={labelCls}>Equipment</label>
-            <select id="equipment-filter" value={equipment} onChange={(e) => setEquipment(e.target.value)} className={inputCls}>
-              <option value="All">Any equipment</option>
-              {EQUIPMENT.map((e) => <option key={e} value={e}>{e}</option>)}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="difficulty-filter" className={labelCls}>Difficulty</label>
-            <select id="difficulty-filter" value={difficulty} onChange={(e) => setDifficulty(e.target.value)} className={inputCls}>
-              <option value="All">Any level</option>
-              {["Easy", "Medium", "Hard"].map((d) => <option key={d} value={d}>{d}</option>)}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="spice-filter" className={labelCls}>Spice level</label>
-            <select id="spice-filter" value={spice} onChange={(e) => setSpice(e.target.value)} className={inputCls}>
-              <option value="All">Any spice</option>
-              <option value="none">No spice</option>
-              <option value="mild">Mild</option>
-              <option value="medium">Medium</option>
-              <option value="hot">Hot</option>
-            </select>
-          </div>
-          <div>
-            <label htmlFor="budget-filter" className={labelCls}>Budget</label>
-            <select id="budget-filter" value={budget} onChange={(e) => setBudget(e.target.value)} className={inputCls}>
-              <option value="All">Any budget</option>
-              <option value="budget">Budget</option>
-              <option value="everyday">Everyday</option>
-              <option value="splurge">Splurge</option>
-            </select>
-          </div>
-        </div>
-      </section>
-
       <div className="mt-5 flex items-end justify-between gap-2">
         <h2 className="font-display text-2xl">
           {props.have.size ? L("bestMatches") : L("worldRecipes")}
@@ -422,7 +515,7 @@ export function Home(props: {
         </p>
       )}
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {filtered.slice(0, showCount).map(({ r }) => (
           <RecipeCard key={r.ref} recipe={r} have={props.have} saved={props.saved.has(r.ref)} onOpen={() => props.onOpen(r)} />
         ))}
@@ -446,6 +539,26 @@ export function Home(props: {
           onOpen={props.onOpen}
           onFeedback={props.onRecFeedback}
         />
+      )}
+        </div>
+      </div>
+
+      {filtersOpen && (
+        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Filters">
+          <button type="button" aria-label="Dismiss filters" onClick={() => setFiltersOpen(false)}
+            className="absolute inset-0 h-full w-full bg-black/50" />
+          <div className="absolute inset-y-0 left-0 w-[86vw] max-w-sm overflow-y-auto bg-[var(--surface)] p-4 pb-safe shadow-xl">
+            <div className="mb-3 flex justify-end">
+              <button type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters"
+                className="rounded-full border border-[var(--border)] px-4 py-2 text-sm font-extrabold">✕ Close</button>
+            </div>
+            {renderFilters("drawer")}
+            <button type="button" onClick={() => setFiltersOpen(false)}
+              className="mt-5 w-full rounded-full bg-[var(--accent)] py-3 font-extrabold text-[var(--on-accent)]">
+              Show {filtered.length} recipes
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );

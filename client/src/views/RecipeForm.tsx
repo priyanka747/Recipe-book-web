@@ -215,14 +215,14 @@ export function RecipeForm(props: {
           <div>
             <label htmlFor="r-level" className={labelCls}>Difficulty</label>
             <select id="r-level" value={level} onChange={(ev) => setLevel(ev.target.value)} className={inputCls}>
-              {["Easy", "Medium", "Hard"].map((l) => <option key={l} value={l}>{l}</option>)}
+              {["Easy", "Hard", "Medium"].map((l) => <option key={l} value={l}>{l}</option>)}
             </select>
           </div>
           <div>
             <label htmlFor="r-diet" className={labelCls}>Vegetarian?</label>
             <select id="r-diet" value={diet} onChange={(ev) => setDiet(ev.target.value as "veg" | "nonveg")} className={inputCls}>
-              <option value="veg">Vegetarian</option>
               <option value="nonveg">Non-vegetarian</option>
+              <option value="veg">Vegetarian</option>
             </select>
           </div>
         </div>
@@ -347,14 +347,14 @@ export function RecipeForm(props: {
             <div>
               <label htmlFor="r-tested" className={labelCls}>Tested?</label>
               <select id="r-tested" value={tested} onChange={(ev) => setTested(ev.target.value as typeof tested)} className={inputCls}>
-                <option value="untested">Not tested yet</option>
                 <option value="self-tested">I cooked &amp; tested it</option>
+                <option value="untested">Not tested yet</option>
               </select>
             </div>
             <div>
               <label htmlFor="r-spice" className={labelCls}>Spice level</label>
               <select id="r-spice" value={spice} onChange={(ev) => setSpice(ev.target.value)} className={inputCls}>
-                <option value="none">No spice</option><option value="mild">Mild</option><option value="medium">Medium</option><option value="hot">Hot</option>
+                <option value="hot">Hot</option><option value="medium">Medium</option><option value="mild">Mild</option><option value="none">No spice</option>
               </select>
             </div>
             <div>
