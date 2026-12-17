@@ -17,6 +17,7 @@ import { API_RECIPES_06 } from "./api-data/recipes-06";
 import { API_RECIPES_07 } from "./api-data/recipes-07";
 import { API_RECIPES_08 } from "./api-data/recipes-08";
 import { API_RECIPES_09 } from "./api-data/recipes-09";
+import { API_RECIPES_10 } from "./api-data/recipes-10";
 import { API_INGREDIENTS_01 } from "./api-data/ingredients-01";
 import { API_INGREDIENTS_02 } from "./api-data/ingredients-02";
 import { API_INGREDIENTS_03 } from "./api-data/ingredients-03";
@@ -32,7 +33,7 @@ import { API_DIETARY_01 } from "./api-data/dietary";
 import { API_TECHNIQUES_01 } from "./api-data/techniques";
 
 export type { ApiDietary, ApiIngredient, ApiRecipe, ApiTechnique } from "./api-data/types";
-export const API_RECIPES: ApiRecipe[] = [...API_RECIPES_01, ...API_RECIPES_02, ...API_RECIPES_03, ...API_RECIPES_04, ...API_RECIPES_05, ...API_RECIPES_06, ...API_RECIPES_07, ...API_RECIPES_08, ...API_RECIPES_09];
+export const API_RECIPES: ApiRecipe[] = [...API_RECIPES_01, ...API_RECIPES_02, ...API_RECIPES_03, ...API_RECIPES_04, ...API_RECIPES_05, ...API_RECIPES_06, ...API_RECIPES_07, ...API_RECIPES_08, ...API_RECIPES_09, ...API_RECIPES_10];
 export const API_INGREDIENTS: ApiIngredient[] = [...API_INGREDIENTS_01, ...API_INGREDIENTS_02, ...API_INGREDIENTS_03, ...API_INGREDIENTS_04, ...API_INGREDIENTS_05, ...API_INGREDIENTS_06, ...API_INGREDIENTS_07, ...API_INGREDIENTS_08, ...API_INGREDIENTS_09, ...API_INGREDIENTS_10, ...API_INGREDIENTS_11];
 export const API_DIETARY: ApiDietary[] = [...API_DIETARY_01];
 export const API_TECHNIQUES: ApiTechnique[] = [...API_TECHNIQUES_01];

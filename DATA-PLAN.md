@@ -215,3 +215,26 @@
 - Sitemap/robots and Developer API snapshot regenerated from the public
   library only; Docs changelog, README and GitHub export updated and
   secret-scanned.
+
+## 17 December 2026 — Indian sweets & desserts from Wikipedia list
+
+- User request: add all sweets from
+  https://en.wikipedia.org/wiki/List_of_Indian_sweets_and_desserts
+  (fetched and read in full: North/East/South/West/Pan-Indian tables).
+  Correction from user: ingredients stay in code, NOT moved to database.
+- Names and plain ingredient facts only; all 84 new recipes authored in
+  original wording in `client/src/data/recipes-indian-sweets-2026-12-17.ts`
+  (library 1,062 → 1,146). No Wikipedia text/headnotes/photos copied.
+  Sweets already present (gulab jamun, jalebi, falooda, ghevar, nankhatai,
+  phirni, sheera, mishti doi, rosogolla, sandesh, mysore pak, kesari bath,
+  sheer khurma, basundi, mohanthal, puran poli, shrikhand, ukdiche modak,
+  kuzhi paniyaram, gajar halwa, sweet lassi, rice kheer, kulfi) checked
+  first, not duplicated. Generic entries added as specific dishes.
+- 5 ingredients added to code catalogue (1,171 → 1,176): black rice,
+  ash gourd, sugar palm fruit (taal), milk powder, chhena.
+- Gate `bun scripts/check-copyright.ts` passes (1,146 / 1,176, 0
+  failures; closest new wording similarity 20%). Dietary derived:
+  84 veg + no-onion-garlic, 83 eggless (bebinca egg), 49 gluten-free,
+  29 nut-free, 8 vegan/dairy-free, 81 Jain.
+- "Indian Sweets & Mithai" collection added; sitemap/robots and API
+  snapshot regenerated; Docs changelog, README and GitHub export updated.

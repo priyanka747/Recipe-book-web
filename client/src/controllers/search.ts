@@ -175,6 +175,7 @@ export const CURATED: { id: string; label: string; test: (r: Recipe) => boolean 
   { id: "mug-cakes", label: "Microwave Mug Cakes", test: (r) => r.course === "Mug Cakes" },
   { id: "components", label: "Make-your-own components", test: (r) => r.course === "Components" || r.course === "Spice Blends" },
   { id: "gf-eggless-df", label: "Gluten-free + Eggless + Dairy-free", test: (r) => ["gluten-free", "eggless", "dairy-free"].every((d) => r.dietary.includes(d)) },
+  { id: "indian-sweets", label: "Indian Sweets & Mithai", test: (r) => /mithai|gulab jamun|jalebi|falooda|ghevar|nankhatai|phirni|mishti doi|rosogolla|rasgulla|sandesh|mysore pak|kesari bath|sheer khurma|basundi|mohanthal|shrikhand|modak|kuzhi paniyaram|gajar halwa|rice kheer|kulfi/i.test(`${r.title} ${r.keywords}`) },
   { id: "diwali", label: "Diwali & festive sweets", test: (r) => /diwali|mithai|ladoo|laddu|barfi|burfi|halwa|kheer|gulab|jalebi|peda|festival/i.test(`${r.title} ${r.keywords}`) },
   { id: "christmas", label: "Christmas baking", test: (r) => /christmas|gingerbread|fruit cake|plum cake|mince|stollen|panettone|shortbread|eggnog/i.test(`${r.title} ${r.keywords}`) },
   { id: "ramadan", label: "Ramadan & Eid", test: (r) => /ramadan|eid|iftar|date|falooda|haleem|biryani|kebab|samosa|pakora/i.test(`${r.title} ${r.keywords}`) },

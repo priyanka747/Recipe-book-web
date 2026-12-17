@@ -7,6 +7,7 @@ import { BLEND_RECIPES } from "../data/recipes-blends";
 import { REGIONAL_RECIPES } from "../data/recipes-regional";
 import { DAILY_2026_12_17_RECIPES } from "../data/recipes-daily-2026-12-17";
 import { CUISINE_2026_12_17_RECIPES } from "../data/recipes-cuisines-2026-12-17";
+import { INDIAN_SWEETS_RECIPES } from "../data/recipes-indian-sweets-2026-12-17";
 export { BLEND_RECIPE_BY_INGREDIENT } from "../data/recipes-blends";
 import { deriveDietary } from "./dietary";
 import type { RightsBasis } from "./copyright";
@@ -119,7 +120,7 @@ export const CUISINE_SEARCH_ALIASES: Record<string, string> = {
   Mughlai: " moghlai mughal royal",
 };
 
-export const LIBRARY: Recipe[] = [...BUILTIN_RECIPES, ...MORE_RECIPES, ...BLEND_RECIPES, ...REGIONAL_RECIPES, ...DAILY_2026_12_17_RECIPES, ...CUISINE_2026_12_17_RECIPES].map((r) => {
+export const LIBRARY: Recipe[] = [...BUILTIN_RECIPES, ...MORE_RECIPES, ...BLEND_RECIPES, ...REGIONAL_RECIPES, ...DAILY_2026_12_17_RECIPES, ...CUISINE_2026_12_17_RECIPES, ...INDIAN_SWEETS_RECIPES].map((r) => {
   const dishType = r.dishType ?? deriveDishType(r.title, r.course);
   // Cookies and cakes get their own sections, including older library entries.
   const course = dishType === "Cookies" ? "Cookies"
