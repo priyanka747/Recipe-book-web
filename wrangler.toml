@@ -25,7 +25,7 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "matchmyfridge"
-database_id = "4e4dfe84-085e-45a6-9044-8384cc711c6b"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
 migrations_dir = "drizzle"
 
 [vars]
