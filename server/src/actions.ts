@@ -2,6 +2,7 @@ import { defineAction, z, type ActionsModule, type Ctx } from "@hatch/space-sdk"
 import { and, asc, desc, eq, gt, or, sql } from "drizzle-orm";
 import * as schema from "./schema";
 import { dispatchApiV1, API_PLANS, API_SCOPES, type ApiPlan } from "./api";
+import { billingConfig, entitlementsFor, isPremiumActive, type BillingEnv } from "./billing";
 
 /* ---------- crypto helpers ---------- */
 const enc = new TextEncoder();
@@ -14,7 +15,12 @@ function randomHex(bytes: number): string {
 async function sha256(text: string): Promise<string> {
   return toHex(await crypto.subtle.digest("SHA-256", enc.encode(text)));
 }
-const PBKDF2_ITERATIONS = 600_000; // OWASP-recommended for PBKDF2-HMAC-SHA256
+// OWASP-recommended for PBKDF2-HMAC-SHA256. Cloudflare Workers WebCrypto
+// caps PBKDF2 at 100,000 iterations, so the Cloudflare deployment hashes at
+// that cap (stored per account, upgraded automatically where supported).
+const IS_CLOUDFLARE_WORKERS =
+  typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
+const PBKDF2_ITERATIONS = IS_CLOUDFLARE_WORKERS ? 100_000 : 600_000;
 async function hashPassword(password: string, salt: string, iterations = PBKDF2_ITERATIONS): Promise<string> {
   const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits(
@@ -79,8 +85,40 @@ async function startSession(ctx: Ctx, accountId: number): Promise<string> {
   return token;
 }
 
-const accountShape = z.object({ id: z.number(), name: z.string(), email: z.string(), isAdmin: z.boolean(), isTester: z.boolean(), plan: z.string(), emailVerified: z.boolean(), personalization: z.boolean() });
-const publicAccount = (a: Account) => ({ id: a.id, name: a.name, email: a.email, isAdmin: a.isAdmin === 1, isTester: a.isTester === 1, plan: a.plan, emailVerified: a.emailVerified === 1, personalization: a.personalization === 1 });
+const accountShape = z.object({
+  id: z.number(), name: z.string(), email: z.string(), isAdmin: z.boolean(), isTester: z.boolean(),
+  plan: z.string(), emailVerified: z.boolean(), personalization: z.boolean(),
+  subscriptionStatus: z.string(), premiumUntil: z.string().nullable(), cancelAtPeriodEnd: z.boolean(),
+});
+type SubscriptionRow = typeof schema.subscriptions.$inferSelect;
+const publicAccount = (a: Account, sub?: SubscriptionRow | null) => {
+  const premium = a.isAdmin === 1 || (sub ? isPremiumActive(sub) : a.plan === "premium");
+  const until = sub?.status === "trialing" ? sub.trialEnd
+    : sub?.status === "past_due" || sub?.status === "grace" ? sub.graceUntil
+    : sub?.currentPeriodEnd;
+  return {
+    id: a.id, name: a.name, email: a.email, isAdmin: a.isAdmin === 1, isTester: a.isTester === 1,
+    plan: premium ? "premium" : "free", emailVerified: a.emailVerified === 1,
+    personalization: a.personalization === 1,
+    subscriptionStatus: sub?.status ?? (a.plan === "premium" ? "admin_grant" : "none"),
+    premiumUntil: premium && until ? until.toISOString() : null,
+    cancelAtPeriodEnd: sub?.cancelAtPeriodEnd === 1,
+  };
+};
+async function subscriptionFor(ctx: Ctx, accountId: number): Promise<SubscriptionRow | null> {
+  const [row] = await ctx.db<typeof schema>().select().from(schema.subscriptions)
+    .where(eq(schema.subscriptions.accountId, accountId)).limit(1);
+  return row ?? null;
+}
+/** Feature gates live in the controllers, never only in the UI. */
+async function entitlements(ctx: Ctx, account: Account) {
+  return entitlementsFor(account, await subscriptionFor(ctx, account.id));
+}
+/** Billing env is injected by the Cloudflare worker; absent in other hosts,
+ *  where payments simply stay disabled (no charges, ever, by default). */
+function billingEnv(ctx: Ctx): BillingEnv | undefined {
+  return (ctx as unknown as { env?: BillingEnv }).env;
+}
 
 const recipeData = z.object({
   title: z.string().trim().min(1).max(120),
@@ -235,6 +273,21 @@ async function copyrightGate(
   };
 }
 
+async function namedShoppingListsFor(ctx: Ctx, accountId: number) {
+  const db = ctx.db<typeof schema>();
+  const lists = await db.select().from(schema.shoppingLists)
+    .where(eq(schema.shoppingLists.accountId, accountId)).orderBy(desc(schema.shoppingLists.updatedAt));
+  const items = lists.length ? await db.select().from(schema.shoppingListItems) : [];
+  return lists.map((l) => ({
+    id: l.id, name: l.name, updatedAt: l.updatedAt.toISOString(),
+    recipes: (() => { try { return JSON.parse(l.recipes) as { ref: string; title: string; servings: number }[]; } catch { return []; } })(),
+    items: items.filter((i) => i.listId === l.id).map((i) => ({
+      id: i.id, ingredientId: i.ingredientId, label: i.label,
+      quantity: i.quantity, department: i.department, done: i.done === 1,
+    })),
+  }));
+}
+
 export const Actions = {
   signup: defineAction({
     description: "Creates a MatchMyFridge account with name, email and password, and signs the person in.",
@@ -320,7 +373,13 @@ export const Actions = {
       userRecipes: z.array(userRecipeShape),
       ratings: z.array(z.object({ recipeRef: z.string(), avg: z.number(), count: z.number(), myStars: z.number() })),
       collections: z.array(z.object({ id: z.number(), name: z.string(), items: z.array(z.string()) })),
-      mealPlan: z.array(z.object({ id: z.number(), date: z.string(), slot: z.string(), recipeRef: z.string() })),
+      mealPlan: z.array(z.object({ id: z.number(), date: z.string(), slot: z.string(), recipeRef: z.string(), servings: z.number() })),
+      namedShoppingLists: z.array(z.object({
+        id: z.number(), name: z.string(), updatedAt: z.string(),
+        recipes: z.array(z.object({ ref: z.string(), title: z.string(), servings: z.number() })),
+        items: z.array(z.object({ id: z.number(), ingredientId: z.string(), label: z.string(), quantity: z.string(), department: z.string(), done: z.boolean() })),
+      })),
+      prepChecks: z.array(z.object({ weekStart: z.string(), taskKey: z.string(), done: z.boolean() })),
       inventoryExpiry: z.record(z.string(), z.string()),
       inventoryQuantity: z.record(z.string(), z.string()),
       following: z.array(z.number()),
@@ -386,7 +445,7 @@ export const Actions = {
       const myRatings = account ? await db.select().from(schema.ratings).where(eq(schema.ratings.accountId, account.id)) : [];
       const myStars = new Map(myRatings.map((r) => [r.recipeRef, r.stars]));
       const ratings = ratingRows.map((r) => ({ recipeRef: r.recipeRef, avg: Math.round((r.avg ?? 0) * 10) / 10, count: r.count, myStars: myStars.get(r.recipeRef) ?? 0 }));
-      if (!account) return { account: null, inventory: [], shopping: [], saved: [], userRecipes, ratings, collections: [], mealPlan: [], inventoryExpiry: {}, inventoryQuantity: {}, following: [], recFeedback: [], household: null, customIngredients: await customIngredientList(ctx, null) };
+      if (!account) return { account: null, inventory: [], shopping: [], saved: [], userRecipes, ratings, collections: [], mealPlan: [], namedShoppingLists: [], prepChecks: [], inventoryExpiry: {}, inventoryQuantity: {}, following: [], recFeedback: [], household: null, customIngredients: await customIngredientList(ctx, null) };
       const inv = await db.select().from(schema.inventory).where(eq(schema.inventory.accountId, account.id));
       const shop = await db
         .select()
@@ -421,14 +480,17 @@ export const Actions = {
       return {
         ratings,
         collections: cols.map((c) => ({ id: c.id, name: c.name, items: colItems.filter((i) => i.collectionId === c.id).map((i) => i.recipeRef) })),
-        mealPlan: plan.map((m) => ({ id: m.id, date: m.date, slot: m.slot, recipeRef: m.recipeRef })),
+        mealPlan: plan.map((m) => ({ id: m.id, date: m.date, slot: m.slot, recipeRef: m.recipeRef, servings: m.servings })),
+        namedShoppingLists: await namedShoppingListsFor(ctx, account.id),
+        prepChecks: (await db.select().from(schema.prepChecks).where(eq(schema.prepChecks.accountId, account.id)))
+          .map((c) => ({ weekStart: c.weekStart, taskKey: c.taskKey, done: c.done === 1 })),
         inventoryExpiry: Object.fromEntries(inv.filter((r) => r.expiresAt).map((r) => [r.ingredientId, r.expiresAt as string])),
         inventoryQuantity: Object.fromEntries(inv.filter((r) => r.quantity).map((r) => [r.ingredientId, r.quantity])),
         following: followRows.map((f) => f.creatorId),
         recFeedback: (await db.select().from(schema.recFeedback).where(eq(schema.recFeedback.accountId, account.id))).map((f) => ({ recipeRef: f.recipeRef, signal: f.signal })),
         customIngredients: await customIngredientList(ctx, account),
         household,
-        account: publicAccount(account),
+        account: publicAccount(account, await subscriptionFor(ctx, account.id)),
         inventory: inv.map((r) => r.ingredientId),
         shopping: shop.map((r) => ({ ingredientId: r.ingredientId, label: r.label, note: r.note, done: r.done === 1 })),
         saved: saved.map((r) => r.recipeRef),
@@ -784,6 +846,12 @@ export const Actions = {
       await db.delete(schema.userRecipes).where(eq(schema.userRecipes.accountId, account.id));
       await db.delete(schema.accountTokens).where(eq(schema.accountTokens.accountId, account.id));
       await db.delete(schema.sessions).where(eq(schema.sessions.accountId, account.id));
+      await db.delete(schema.subscriptions).where(eq(schema.subscriptions.accountId, account.id));
+      for (const l of await db.select().from(schema.shoppingLists).where(eq(schema.shoppingLists.accountId, account.id))) {
+        await db.delete(schema.shoppingListItems).where(eq(schema.shoppingListItems.listId, l.id));
+      }
+      await db.delete(schema.shoppingLists).where(eq(schema.shoppingLists.accountId, account.id));
+      await db.delete(schema.prepChecks).where(eq(schema.prepChecks.accountId, account.id));
       await db.delete(schema.accounts).where(eq(schema.accounts.id, account.id));
       ctx.invalidateQueries();
       return { ok: true };
@@ -914,7 +982,12 @@ export const Actions = {
       const account = await requireAccount(ctx, args.token);
       const db = ctx.db<typeof schema>();
       const cols = await db.select({ n: sql<number>`count(*)` }).from(schema.collections).where(eq(schema.collections.accountId, account.id));
-      if ((cols[0]?.n ?? 0) >= 50) throw new Error("Collection limit reached (50).");
+      const limit = (await entitlements(ctx, account)).maxCollections;
+      if ((cols[0]?.n ?? 0) >= limit) {
+        throw new Error(limit >= 50
+          ? "Collection limit reached (50)."
+          : `Free accounts can have ${limit} collections. Premium raises this to 50 — see Your plan on the Account tab.`);
+      }
       const [row] = await db.insert(schema.collections).values({ accountId: account.id, name: args.name }).returning();
       if (!row) throw new Error("Could not create that collection.");
       ctx.invalidateQueries();
@@ -961,16 +1034,16 @@ export const Actions = {
   }),
 
   setMealPlan: defineAction({
-    description: "Plans a recipe for a date and meal slot (breakfast, lunch, dinner or snack).",
-    request: z.object({ token: z.string().max(200), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), slot: z.enum(["breakfast", "lunch", "dinner", "snack"]), recipeRef: z.string().max(120) }),
+    description: "Plans a recipe (with servings) for a date and meal slot (breakfast, lunch, dinner or snack) in the weekly schedule.",
+    request: z.object({ token: z.string().max(200), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), slot: z.enum(["breakfast", "lunch", "dinner", "snack"]), recipeRef: z.string().max(120), servings: z.number().int().min(1).max(100).default(4) }),
     response: z.object({ ok: z.boolean() }),
     async handler(ctx, args) {
       const account = await requireAccount(ctx, args.token);
       const db = ctx.db<typeof schema>();
       const [existing] = await db.select().from(schema.mealPlan)
         .where(and(eq(schema.mealPlan.accountId, account.id), eq(schema.mealPlan.date, args.date), eq(schema.mealPlan.slot, args.slot))).limit(1);
-      if (existing) await db.update(schema.mealPlan).set({ recipeRef: args.recipeRef }).where(eq(schema.mealPlan.id, existing.id));
-      else await db.insert(schema.mealPlan).values({ accountId: account.id, date: args.date, slot: args.slot, recipeRef: args.recipeRef });
+      if (existing) await db.update(schema.mealPlan).set({ recipeRef: args.recipeRef, servings: args.servings }).where(eq(schema.mealPlan.id, existing.id));
+      else await db.insert(schema.mealPlan).values({ accountId: account.id, date: args.date, slot: args.slot, recipeRef: args.recipeRef, servings: args.servings });
       ctx.invalidateQueries();
       return { ok: true };
     },
@@ -1535,10 +1608,15 @@ export const Actions = {
       const account = await requireAccount(ctx, args.token);
       const db = ctx.db<typeof schema>();
       const existing = await db.select().from(schema.apiKeys).where(eq(schema.apiKeys.accountId, account.id));
-      if (existing.filter((k) => k.revoked === 0).length >= 10) throw new Error("You already have 10 active API keys. Revoke one before creating another.");
-      // Paid plans are structure-ready but not sellable until pre-launch payments;
-      // only admins can mint non-free keys (for testing quotas).
-      const plan: ApiPlan = args.plan !== "free" && account.isAdmin !== 1 ? "free" : args.plan;
+      const ent = await entitlements(ctx, account);
+      if (existing.filter((k) => k.revoked === 0).length >= ent.maxApiKeys) {
+        throw new Error(`You already have ${ent.maxApiKeys} active API keys on your plan. Revoke one before creating another.`);
+      }
+      // Paid API tiers align with account tiers: Free -> free quota,
+      // Premium -> starter quota, admin -> any (quota testing). Higher
+      // tiers unlock when payments go live; until then they downgrade.
+      const tierRank: Record<ApiPlan, number> = { free: 0, starter: 1, growth: 2, enterprise: 3 };
+      const plan: ApiPlan = tierRank[args.plan] <= tierRank[ent.maxApiPlan] ? args.plan : ent.maxApiPlan;
       const secret = randomHex(24);
       const apiKey = `mmf_${args.environment}_${secret}`;
       const prefix = apiKey.slice(0, 12);
@@ -1636,6 +1714,7 @@ export const Actions = {
         page: z.number().int().min(1).max(10000).optional(),
         perPage: z.number().int().min(1).max(100).optional(),
         limit: z.number().int().min(1).max(50).optional(),
+        recipes: z.string().max(4000).optional(),
       }).default({}),
     }),
     response: z.object({ status: z.number(), body: z.unknown() }),
@@ -1702,4 +1781,244 @@ export const Actions = {
     },
   }),
 
+  /* ---- Paid-ready billing: status + admin grants. Checkout/portal/webhook
+     live in the Cloudflare worker (Stripe secret stays in env vars there);
+     with no keys configured payments are disabled and nobody is charged. */
+  getBilling: defineAction({
+    description: "Returns the signed-in account's plan, subscription status (trial/active/grace/canceled/admin grant), entitlements, and whether Stripe payments are configured on this deployment.",
+    request: z.object({ token: z.string().max(200) }),
+    response: z.object({
+      plan: z.string(), subscriptionStatus: z.string(), premiumUntil: z.string().nullable(),
+      cancelAtPeriodEnd: z.boolean(), paymentsEnabled: z.boolean(), mode: z.string(),
+      priceMonthlyDisplay: z.string(), priceYearlyDisplay: z.string(), trialDays: z.number(),
+      entitlements: z.object({
+        maxCollections: z.number(), maxApiKeys: z.number(), maxApiPlan: z.string(),
+        advancedExports: z.boolean(), prioritySupport: z.boolean(),
+      }),
+    }),
+    async handler(ctx, args) {
+      const account = await requireAccount(ctx, args.token);
+      const sub = await subscriptionFor(ctx, account.id);
+      const pub = publicAccount(account, sub);
+      const cfg = billingConfig(billingEnv(ctx));
+      const ent = entitlementsFor(account, sub);
+      return {
+        plan: pub.plan, subscriptionStatus: pub.subscriptionStatus,
+        premiumUntil: pub.premiumUntil, cancelAtPeriodEnd: pub.cancelAtPeriodEnd,
+        paymentsEnabled: cfg.paymentsEnabled, mode: cfg.mode,
+        priceMonthlyDisplay: cfg.priceMonthlyDisplay,
+        priceYearlyDisplay: cfg.priceYearlyDisplay, trialDays: cfg.trialDays,
+        entitlements: {
+          maxCollections: ent.maxCollections, maxApiKeys: ent.maxApiKeys,
+          maxApiPlan: ent.maxApiPlan, advancedExports: ent.advancedExports,
+          prioritySupport: ent.prioritySupport,
+        },
+      };
+    },
+  }),
+
+  adminGrantPremium: defineAction({
+    description: "Admin only: grants Premium to an account by email for a number of months (tester grants, no payment), or revokes an admin grant back to Free.",
+    request: z.object({
+      token: z.string().max(200),
+      email: z.string().trim().toLowerCase().email().max(160),
+      months: z.number().int().min(0).max(120).default(12),
+    }),
+    response: z.object({ ok: z.boolean(), email: z.string(), plan: z.string(), premiumUntil: z.string().nullable() }),
+    async handler(ctx, args) {
+      const admin = await requireAccount(ctx, args.token);
+      if (admin.isAdmin !== 1) throw new Error("Admin access only.");
+      const db = ctx.db<typeof schema>();
+      const [target] = await db.select().from(schema.accounts).where(eq(schema.accounts.email, args.email)).limit(1);
+      if (!target) throw new Error("No account with that email yet — ask them to sign up first.");
+      const existing = await subscriptionFor(ctx, target.id);
+      if (args.months === 0) {
+        if (existing && existing.grantedByAdmin !== 1 && existing.provider === "stripe") {
+          throw new Error("That account has a Stripe subscription — cancel it in Stripe / the billing portal instead.");
+        }
+        if (existing) {
+          await db.update(schema.subscriptions)
+            .set({ plan: "free", status: "none", grantedByAdmin: 0, currentPeriodEnd: null, updatedAt: new Date() })
+            .where(eq(schema.subscriptions.id, existing.id));
+        }
+        await db.update(schema.accounts).set({ plan: "free" }).where(eq(schema.accounts.id, target.id));
+        ctx.invalidateQueries();
+        return { ok: true, email: target.email, plan: "free", premiumUntil: null };
+      }
+      const until = new Date(Date.now() + args.months * 30 * 86400000);
+      const values = {
+        accountId: target.id, plan: "premium" as const, status: "admin_grant",
+        provider: "admin", currentPeriodEnd: until, trialEnd: null, graceUntil: null,
+        cancelAtPeriodEnd: 0, grantedByAdmin: 1, updatedAt: new Date(),
+      };
+      if (existing) await db.update(schema.subscriptions).set(values).where(eq(schema.subscriptions.id, existing.id));
+      else await db.insert(schema.subscriptions).values(values);
+      await db.update(schema.accounts).set({ plan: "premium" }).where(eq(schema.accounts.id, target.id));
+      ctx.invalidateQueries();
+      return { ok: true, email: target.email, plan: "premium", premiumUntil: until.toISOString() };
+    },
+  }),
+  /* ---- Combined shopping lists + weekly schedule helpers + meal prep ---- */
+  saveShoppingList: defineAction({
+    description: "Saves a named combined shopping list (built from multiple recipes, quantities aggregated and grouped by department) to the signed-in account.",
+    request: z.object({
+      token: z.string().max(200),
+      name: z.string().trim().min(1).max(80),
+      recipes: z.array(z.object({ ref: z.string().max(120), title: z.string().max(160), servings: z.number().int().min(1).max(100) })).max(60).default([]),
+      items: z.array(z.object({
+        ingredientId: z.string().max(80), label: z.string().max(80),
+        quantity: z.string().max(80).default(""), department: z.string().max(60).default(""),
+        done: z.boolean().default(false),
+      })).min(1).max(300),
+    }),
+    response: z.object({ id: z.number() }),
+    async handler(ctx, args) {
+      const account = await requireAccount(ctx, args.token);
+      const db = ctx.db<typeof schema>();
+      const existing = await db.select({ n: sql<number>`count(*)` }).from(schema.shoppingLists)
+        .where(eq(schema.shoppingLists.accountId, account.id));
+      if ((existing[0]?.n ?? 0) >= 50) throw new Error("Saved shopping list limit reached (50). Delete an old list first.");
+      const [row] = await db.insert(schema.shoppingLists)
+        .values({ accountId: account.id, name: args.name, recipes: JSON.stringify(args.recipes) }).returning();
+      if (!row) throw new Error("Could not save that shopping list.");
+      await db.insert(schema.shoppingListItems).values(args.items.map((i) => ({
+        listId: row.id, ingredientId: i.ingredientId, label: i.label,
+        quantity: i.quantity, department: i.department, done: i.done ? 1 : 0,
+      })));
+      ctx.invalidateQueries();
+      return { id: row.id };
+    },
+  }),
+
+  updateShoppingListItem: defineAction({
+    description: "Ticks off, edits the quantity of, or removes one item on a saved named shopping list.",
+    request: z.object({
+      token: z.string().max(200), listId: z.number().int().positive(), itemId: z.number().int().positive(),
+      done: z.boolean().optional(), quantity: z.string().max(80).optional(), remove: z.boolean().optional(),
+    }),
+    response: z.object({ ok: z.boolean() }),
+    async handler(ctx, args) {
+      const account = await requireAccount(ctx, args.token);
+      const db = ctx.db<typeof schema>();
+      const [list] = await db.select().from(schema.shoppingLists).where(eq(schema.shoppingLists.id, args.listId)).limit(1);
+      if (!list || list.accountId !== account.id) throw new Error("That shopping list isn't yours.");
+      const [item] = await db.select().from(schema.shoppingListItems).where(eq(schema.shoppingListItems.id, args.itemId)).limit(1);
+      if (!item || item.listId !== args.listId) throw new Error("That item isn't on this list.");
+      if (args.remove) {
+        await db.delete(schema.shoppingListItems).where(eq(schema.shoppingListItems.id, args.itemId));
+      } else {
+        await db.update(schema.shoppingListItems).set({
+          ...(args.done !== undefined ? { done: args.done ? 1 : 0 } : {}),
+          ...(args.quantity !== undefined ? { quantity: args.quantity } : {}),
+        }).where(eq(schema.shoppingListItems.id, args.itemId));
+      }
+      await db.update(schema.shoppingLists).set({ updatedAt: new Date() }).where(eq(schema.shoppingLists.id, args.listId));
+      ctx.invalidateQueries();
+      return { ok: true };
+    },
+  }),
+
+  deleteShoppingList: defineAction({
+    description: "Deletes one saved named shopping list belonging to the signed-in person.",
+    request: z.object({ token: z.string().max(200), id: z.number().int().positive() }),
+    response: z.object({ ok: z.boolean() }),
+    async handler(ctx, args) {
+      const account = await requireAccount(ctx, args.token);
+      const db = ctx.db<typeof schema>();
+      const [list] = await db.select().from(schema.shoppingLists).where(eq(schema.shoppingLists.id, args.id)).limit(1);
+      if (!list || list.accountId !== account.id) throw new Error("That shopping list isn't yours.");
+      await db.delete(schema.shoppingListItems).where(eq(schema.shoppingListItems.listId, args.id));
+      await db.delete(schema.shoppingLists).where(eq(schema.shoppingLists.id, args.id));
+      ctx.invalidateQueries();
+      return { ok: true };
+    },
+  }),
+
+  copyMealWeek: defineAction({
+    description: "Copies a whole week of the meal schedule (Mon-Sun, all slots, with servings) to another week, replacing that week's entries.",
+    request: z.object({
+      token: z.string().max(200),
+      fromWeekStart: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      toWeekStart: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    }),
+    response: z.object({ ok: z.boolean(), copied: z.number() }),
+    async handler(ctx, args) {
+      const account = await requireAccount(ctx, args.token);
+      const db = ctx.db<typeof schema>();
+      const dayMs = 86400000;
+      const from = new Date(`${args.fromWeekStart}T00:00:00Z`).getTime();
+      const to = new Date(`${args.toWeekStart}T00:00:00Z`).getTime();
+      const key = (t: number) => new Date(t).toISOString().slice(0, 10);
+      const mine = await db.select().from(schema.mealPlan).where(eq(schema.mealPlan.accountId, account.id));
+      const source = mine.filter((m) => m.date >= key(from) && m.date <= key(from + 6 * dayMs));
+      for (const m of mine.filter((x) => x.date >= key(to) && x.date <= key(to + 6 * dayMs))) {
+        await db.delete(schema.mealPlan).where(eq(schema.mealPlan.id, m.id));
+      }
+      for (const m of source) {
+        const offset = Math.round((new Date(`${m.date}T00:00:00Z`).getTime() - from) / dayMs);
+        await db.insert(schema.mealPlan).values({
+          accountId: account.id, date: key(to + offset * dayMs),
+          slot: m.slot, recipeRef: m.recipeRef, servings: m.servings,
+        });
+      }
+      ctx.invalidateQueries();
+      return { ok: true, copied: source.length };
+    },
+  }),
+
+  swapMealPlan: defineAction({
+    description: "Swaps two entries in the weekly meal schedule (dates/slots and servings move with each recipe).",
+    request: z.object({
+      token: z.string().max(200),
+      aId: z.number().int().positive(), bId: z.number().int().positive(),
+    }),
+    response: z.object({ ok: z.boolean() }),
+    async handler(ctx, args) {
+      const account = await requireAccount(ctx, args.token);
+      const db = ctx.db<typeof schema>();
+      const [a] = await db.select().from(schema.mealPlan).where(eq(schema.mealPlan.id, args.aId)).limit(1);
+      const [b] = await db.select().from(schema.mealPlan).where(eq(schema.mealPlan.id, args.bId)).limit(1);
+      if (!a || !b || a.accountId !== account.id || b.accountId !== account.id) {
+        throw new Error("Both meals must be on your own schedule to swap them.");
+      }
+      await db.update(schema.mealPlan)
+        .set({ date: b.date, slot: b.slot }).where(eq(schema.mealPlan.id, a.id));
+      await db.update(schema.mealPlan)
+        .set({ date: a.date, slot: a.slot }).where(eq(schema.mealPlan.id, b.id));
+      ctx.invalidateQueries();
+      return { ok: true };
+    },
+  }),
+
+  togglePrepCheck: defineAction({
+    description: "Ticks or unticks one meal-prep checklist task for a week, saved to the account.",
+    request: z.object({
+      token: z.string().max(200),
+      weekStart: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      taskKey: z.string().trim().min(1).max(160),
+      done: z.boolean(),
+    }),
+    response: z.object({ ok: z.boolean() }),
+    async handler(ctx, args) {
+      const account = await requireAccount(ctx, args.token);
+      const db = ctx.db<typeof schema>();
+      const [existing] = await db.select().from(schema.prepChecks)
+        .where(and(
+          eq(schema.prepChecks.accountId, account.id),
+          eq(schema.prepChecks.weekStart, args.weekStart),
+          eq(schema.prepChecks.taskKey, args.taskKey),
+        )).limit(1);
+      if (existing) {
+        await db.update(schema.prepChecks).set({ done: args.done ? 1 : 0 })
+          .where(eq(schema.prepChecks.id, existing.id));
+      } else {
+        await db.insert(schema.prepChecks).values({
+          accountId: account.id, weekStart: args.weekStart,
+          taskKey: args.taskKey, done: args.done ? 1 : 0,
+        });
+      }
+      ctx.invalidateQueries();
+      return { ok: true };
+    },
+  }),
 } satisfies ActionsModule;
