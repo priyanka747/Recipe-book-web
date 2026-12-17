@@ -645,3 +645,34 @@ pages are in the sitemap with unique SEO titles.
   ingredients, 0 failures; no similarity warnings involving new recipes).
 - Sitemap/robots and Developer API snapshot regenerated from the public
   library; GitHub export refreshed and secret-scanned.
+
+## 17 December 2026 — Indian sweets & desserts (mithai)
+
+- **Library: 1,062 → 1,146 recipes** (+84 new Indian sweets in
+  `client/src/data/recipes-indian-sweets-2026-12-17.ts`); ingredients
+  1,171 → 1,176 (+5 in `client/src/data/ingredients-world.ts`: black rice,
+  ash gourd, sugar palm fruit/taal, milk powder, chhena — aliases, origin,
+  encyclopedia note and dietary flags each). Ingredients stay in the code
+  catalogue (user decision; not moved to the database).
+- **Source**: dish names from the user-supplied list
+  https://en.wikipedia.org/wiki/List_of_Indian_sweets_and_desserts —
+  names and plain ingredient facts only; every description, method and
+  tip authored in original wording, no Wikipedia text or photos copied.
+- **Existing library checked first**: gulab jamun, jalebi, falooda,
+  ghevar, nankhatai, phirni, sheera, mishti doi, rosogolla, sandesh,
+  mysore pak, kesari bath, sheer khurma, basundi, mohanthal, puran poli,
+  shrikhand, ukdiche modak, kuzhi paniyaram, gajar halwa, sweet lassi,
+  rice kheer and kulfi already present — not duplicated or renamed.
+  Generic list entries (laddu, barfi, halva, peda, pitha) added as
+  specific dishes (besan laddu, milk barfi, cornflour halwa, kesar peda,
+  patishapta pitha).
+- **Collection**: new "Indian Sweets & Mithai" Collection filter in
+  `client/src/controllers/search.ts` (new sweets plus existing mithai).
+- **Dietary**: all 84 vegetarian and no-onion-garlic; 83 eggless
+  (bebinca contains egg, tagged), 49 gluten-free, 29 nut-free, 8 vegan /
+  dairy-free, 81 Jain — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: `bun scripts/check-copyright.ts`
+  passes (1,146 recipes, 1,176 ingredients, 0 failures; closest
+  new-vs-existing wording similarity 20%).
+- Sitemap/robots and Developer API snapshot regenerated from the public
+  library; GitHub export refreshed and secret-scanned.

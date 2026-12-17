@@ -424,9 +424,16 @@ export function Docs(props: {
 
         {section === "Changelog" && (<>
           <H>Changelog</H>
-          <h3 className="mt-3 font-display text-xl">17 December 2026 — Maharashtrian, Rajasthani, Bengali, Assamese & Mughlai cuisines</h3>
+          <h3 className="mt-3 font-display text-xl">17 December 2026 — Indian sweets &amp; desserts (mithai)</h3>
           <UL items={[
-            `Library grew from 968 to ${LIBRARY.length} recipes (+94 new unique dishes) and ${INGREDIENTS.length} world ingredients (+12 regional ingredients: ker berries, sangri pods, khar, elephant apple, thekera, puffed rice, banana stem, hilsa, white peas, kala masala, Bengali garam masala and papad). Every recipe was written in original words and copyright-checked before adding — traditional dish names and plain ingredient facts only, no copied text, headnotes or photos, and no brand names in titles.`,
+            `Library grew from 1,062 to ${LIBRARY.length} recipes (+84 new Indian sweets) and ${INGREDIENTS.length} world ingredients (+5 sweet ingredients: black rice, ash gourd, sugar palm fruit, milk powder and chhena). Dish names came from the Wikipedia list of Indian sweets and desserts; every recipe was written in original words and copyright-checked before adding — names and plain ingredient facts only, no copied text or photos.`,
+            "North, East, South, West and pan-Indian mithai: kaju katli, motichoor laddu, ras malai, cham cham, chhena poda, ada pradhaman, obbattu, bebinca, anarsa, patoleo and more. Sweets already in the library (gulab jamun, jalebi, falooda, mysore pak, shrikhand…) were checked first and not duplicated. Ingredients stay in the code catalogue, as before.",
+            "New Indian Sweets & Mithai collection in the Collection filter; dietary tags (eggless, vegan, gluten-free, dairy-free, nut-free, no onion-garlic, Jain) derived from ingredients for every sweet. Bebinca contains egg and is tagged so.",
+            "Sitemap, search, filters and the Developer API snapshot regenerated from the public library; private recipes stay out of indexing as always.",
+          ]} />
+          <h3 className="mt-4 font-display text-xl">17 December 2026 — Maharashtrian, Rajasthani, Bengali, Assamese & Mughlai cuisines</h3>
+          <UL items={[
+            `Library grew from 968 to 1,062 recipes (+94 new unique dishes) and 1,171 world ingredients (+12 regional ingredients: ker berries, sangri pods, khar, elephant apple, thekera, puffed rice, banana stem, hilsa, white peas, kala masala, Bengali garam masala and papad). Every recipe was written in original words and copyright-checked before adding — traditional dish names and plain ingredient facts only, no copied text, headnotes or photos, and no brand names in titles.`,
             "Five new cuisine collections in the Collection filter — Maharashtrian (Marathi), Rajasthani, Bengali (Bangla), Assamese and Mughlai — searchable as marathi, bangla, asamese and moghlai too. Existing dishes (kanda poha, gatte ki sabzi, aloo posto, navratan korma, masor tenga) were checked first and not duplicated or renamed.",
             "Coverage across starters, snacks, mains, breakfast, soups, salads, sides, breads, desserts, drinks, sauces, spice blends and make-your-own components (kala masala, gorom moshla, kola khar, birista), vegetarian and non-vegetarian where authentic, with eggless, vegan, gluten-free, dairy-free, nut-free, mustard-free and no-onion-garlic variants tagged from ingredients.",
             "Connected recipes and serving suggestions for the new cuisines: puran poli with katachi amti, dal baati with panchmel dal and churma, luchi with alur dom, khar first and tenga last in Assamese meals, biryani with burhani raita and birista.",
