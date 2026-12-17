@@ -29,6 +29,8 @@ const ENDPOINTS: [string, string][] = [
   ["GET /api/v1/techniques?q=", "Chef's Encyclopedia index: blanching, tadka, laminating, proofing and more."],
   ["GET /api/v1/techniques/:id", "Full technique page: what, why, step-by-step how, temperatures/timings, mistakes and fixes, safety."],
   ["GET /api/v1/recommendations?ingredients=&dietary=&limit=10", "Recommendations from a user's ingredient selection, each with a plain-word reason."],
+  ["GET /api/v1/shopping-list?recipes=palak-paneer:8,dal-dhokli:4&ingredients=spinach,rice&dietary=", "One combined shopping list from multiple recipes with servings: same ingredients aggregated, units converted (g/kg, ml/l, counts), have-it ingredients subtracted, grouped by department."],
+  ["GET /api/v1/meal-prep?recipes=palak-paneer:4&dietary=", "Meal-prep sessions after shopping: wash/chop, soak/ferment, components, portion/store guidance, then per-recipe cooking tasks with storage and use-by notes."],
 ];
 
 export function Developer(props: {
@@ -232,6 +234,7 @@ export function Developer(props: {
         <h3 className="mt-4 font-extrabold">Changelog</h3>
         <ul className="mt-1 list-disc space-y-1 pl-5 font-bold text-[var(--dim)]">
           <li>2026-12-17 — Ingredients carry the 3-tier hierarchy (tier1/tier2/canonical_name), synonyms, pantry_staple_tier weighting, dietary_flags, substitution_group_id and default_unit_type.</li>
+          <li>2026-12-17 — Shopping-list and meal-prep endpoints (combined list from recipes + servings; prep sessions after shopping). API plans align with account tiers: Free account = free quota, Premium = starter quota included.</li>
           <li>2026-12-17 — API v1: recipes, ingredients encyclopedia, dietary, techniques, serving suggestions, recommendations; key generator with scopes, quotas, rotate/revoke.</li>
         </ul>
       </section>

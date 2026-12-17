@@ -9,6 +9,7 @@ const FIELDS = actionFields<typeof Actions>();
 import { downloadText } from "../services/seo";
 import { LANGUAGES, type Lang } from "../models/i18n";
 import { TesterOnboarding } from "./Feedback";
+import { AdminGrantPremium, PricingSection } from "./Pricing";
 import { APP_VERSION } from "../models/recipe";
 import { CustomIngredientModal, type CustomIngredient } from "./CustomIngredient";
 import type { State } from "../models/recipe";
@@ -84,6 +85,7 @@ export function AccountView(props: {
           </p>
           <button type="button" onClick={props.onAuth} className="mt-4 rounded-full bg-[var(--accent)] px-6 py-3 font-extrabold text-[var(--on-accent)]">Sign in / Sign up</button>
         </div>
+        <PricingSection token="" signedIn={false} plan="free" onAuth={props.onAuth} showNotice={props.showNotice} />
       </div>
     );
   }
@@ -125,13 +127,11 @@ export function AccountView(props: {
       </div>
       <p className="mt-4 text-sm font-bold text-[var(--dim)]">Tip: use the “My Recipes” filter on the Recipes tab to see everything you created, public and private. Public recipes appear under “Community” for everyone else.</p>
 
-      <section aria-label="Your plan" className="mt-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <h2 className="font-display text-2xl">Your plan: {props.account.plan === "premium" ? "Premium" : "Free"}</h2>
-        <ul className="mt-2 space-y-1 text-sm font-bold text-[var(--dim)]">
-          <li>Free: full library, ingredient matching, dietary filters, create recipes, shopping list, meal planner, collections, household sharing.</li>
-          <li>Premium (planned): larger collections and photo storage, advanced meal-plan exports, priority support. No payment is taken in this beta.</li>
-        </ul>
-      </section>
+      <PricingSection token={props.token} signedIn plan={props.account.plan}
+        subscriptionStatus={props.account.subscriptionStatus}
+        premiumUntil={props.account.premiumUntil}
+        cancelAtPeriodEnd={props.account.cancelAtPeriodEnd}
+        onAuth={props.onAuth} showNotice={props.showNotice} />
 
       <section aria-label="My custom ingredients" className="mt-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
         <div className="flex items-center justify-between gap-2">
@@ -333,6 +333,7 @@ export function AccountView(props: {
                 className="shrink-0 rounded-full border border-[var(--border)] px-4 py-2.5 font-extrabold disabled:opacity-50">Remove</button>
             </div>
           </div>
+          <AdminGrantPremium token={props.token} showNotice={props.showNotice} invalidate={props.invalidate} />
           <button type="button" className="rounded-full border border-[var(--border)] px-4 py-2.5 font-extrabold"
             onClick={() => void api.adminBackup({ token: props.token }).then((d) => { downloadText("matchmyfridge-backup.json", d.json, "application/json"); props.showNotice("Backup downloaded (no password material included)."); })}>
             Download app data backup

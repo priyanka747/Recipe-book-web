@@ -329,6 +329,12 @@ export function App() {
             onAuth={() => setAuthOpen(true)}
             showNotice={showNotice}
             onBrowse={() => setView("home")}
+            recipes={allRecipes}
+            saved={saved}
+            mealPlan={state.data?.mealPlan ?? []}
+            have={have}
+            namedLists={state.data?.namedShoppingLists ?? []}
+            addToShopping={addToShopping}
           />
         )}
         {view === "plan" && (
@@ -349,6 +355,8 @@ export function App() {
             addToShopping={addToShopping}
             showNotice={showNotice}
             lang={lang}
+            saved={saved}
+            prepChecks={state.data?.prepChecks ?? []}
           />
         )}
         {view === "encyclopedia" && (

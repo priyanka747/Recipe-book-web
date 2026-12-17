@@ -114,6 +114,7 @@ export const mealPlan = sqliteTable("meal_plan", {
   date: text("date").notNull(),
   slot: text("slot").notNull(),
   recipeRef: text("recipe_ref").notNull(),
+  servings: integer("servings").notNull().default(4),
 });
 
 export const analyticsEvents = sqliteTable("analytics_events", {
@@ -261,4 +262,66 @@ export const recFeedback = sqliteTable("rec_feedback", {
   recipeRef: text("recipe_ref").notNull(),
   signal: text("signal", { enum: ["not-interested", "more-like-this"] }).notNull(),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+/* ---- Paid-ready billing (Stripe test mode first; no charges until launch).
+   One subscription row per account; accounts.plan mirrors the effective plan
+   for cheap reads, this table is the source of truth for status/dates. */
+export const subscriptions = sqliteTable("subscriptions", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  accountId: integer("account_id").notNull().unique(),
+  plan: text("plan", { enum: ["free", "premium"] }).notNull().default("free"),
+  // none | trialing | active | past_due | grace | canceled | incomplete | admin_grant
+  status: text("status").notNull().default("none"),
+  provider: text("provider").notNull().default("none"),
+  providerCustomerId: text("provider_customer_id").notNull().default(""),
+  providerSubscriptionId: text("provider_subscription_id").notNull().default(""),
+  priceId: text("price_id").notNull().default(""),
+  currentPeriodEnd: integer("current_period_end", { mode: "timestamp_ms" }),
+  trialEnd: integer("trial_end", { mode: "timestamp_ms" }),
+  graceUntil: integer("grace_until", { mode: "timestamp_ms" }),
+  cancelAtPeriodEnd: integer("cancel_at_period_end").notNull().default(0),
+  grantedByAdmin: integer("granted_by_admin").notNull().default(0),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+/* Webhook idempotency ledger: one row per provider event id. */
+export const billingEvents = sqliteTable("billing_events", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  provider: text("provider").notNull().default("stripe"),
+  providerEventId: text("provider_event_id").notNull().unique(),
+  type: text("type").notNull(),
+  accountId: integer("account_id"),
+  status: text("status").notNull().default("processed"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+/* Named combined shopping lists built from multiple recipes. */
+export const shoppingLists = sqliteTable("shopping_lists", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  accountId: integer("account_id").notNull(),
+  name: text("name").notNull(),
+  recipes: text("recipes").notNull().default("[]"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+export const shoppingListItems = sqliteTable("shopping_list_items", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  listId: integer("list_id").notNull(),
+  ingredientId: text("ingredient_id").notNull(),
+  label: text("label").notNull(),
+  quantity: text("quantity").notNull().default(""),
+  department: text("department").notNull().default(""),
+  done: integer("done").notNull().default(0),
+});
+
+/* Meal-prep checklist tick-offs, per account and week. */
+export const prepChecks = sqliteTable("prep_checks", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  accountId: integer("account_id").notNull(),
+  weekStart: text("week_start").notNull(),
+  taskKey: text("task_key").notNull(),
+  done: integer("done").notNull().default(1),
 });

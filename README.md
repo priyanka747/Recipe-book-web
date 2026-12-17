@@ -48,29 +48,222 @@ server/src/
                 the data layer, inventory check-have, shopping list.
 ```
 
-## Deploying elsewhere
+## Deploy on Cloudflare Pages (free pages.dev URL for testers)
 
-- **Web / PWA**: standard static build output (`client/dist`) plus the
-  actions API. Phone-first responsive layout: bottom navigation and large
-  touch targets on phones, multi-column recipe grid on tablets/desktops,
-  safe-area insets for iPhone notch/home indicator. Add a web app manifest
-  + icons at the hosting layer for installable PWA behaviour (iOS Safari
-  "Add to Home Screen", Android install prompt); theme colour is declared
-  in `client/index.html`.
-- **Android / iOS apps**: wrap the same web build with Capacitor
-  (`npx cap add android` / `npx cap add ios`, point `webDir` at the build
-  output). No model/view/controller changes needed — only `services/api.ts`
-  changes to call the deployed API base URL, configured per environment
-  (e.g. `VITE_API_BASE_URL`) instead of the same-origin endpoint.
-- **Another backend**: reimplement the action contract in `server/src/`
-  (signup, signin, signout, getState, saveRecipe, deleteRecipe,
-  setInventory, addShopping, updateShopping, toggleSaved) on any stack;
-  the client only depends on that contract through `services/api.ts`.
+The Cloudflare adapter lives in `cloudflare/`. The same client/server source
+runs in the Muse preview and on Cloudflare: the Cloudflare build aliases
+`@hatch/space-sdk` to small local shims (`cloudflare/shims/`), so there is
+**no Muse SDK dependency in the GitHub repo**. Runtime shape:
+
+- **Cloudflare Pages** serves the Vite build from `dist/`.
+- **`dist/_worker.js`** (Pages advanced mode, built from
+  `cloudflare/worker.ts`) handles `POST /api/actions` (all app actions),
+  `GET /api/v1/*` (Developer API, Bearer key), `/api/billing/*` (Stripe),
+  `GET /api/health`, SPA fallback to `index.html`, and security
+  headers/CSP on every response (`cloudflare/_headers` carries the same
+  headers for static assets).
+- **Cloudflare D1** (SQL) holds accounts, recipes, inventory, shopping,
+  planner, subscriptions and API keys, using the existing
+  `drizzle/*.sql` migrations. Binding name is **`DB`**.
+- `public/sitemap.xml` + `public/robots.txt` are copied into `dist/`.
+  The API library snapshot is split into ~300 KB chunks under
+  `server/src/api-data/` (regenerate with `npm run sync-api-data`), so no
+  single file is too large for GitHub.
+
+### Step 1 — Push this repo
+
+Push the export to GitHub `priyanka747/Recipe-book-web` (text files only;
+`node scripts/export-github.mjs` refreshes and secret-scans the export).
+After the first `npm install` locally or on Cloudflare, commit the
+generated `package-lock.json` so builds are reproducible.
+
+### Step 2 — Create the D1 database
+
+In the Cloudflare dashboard: **Workers & Pages → D1 SQL Database → Create**
+→ name it exactly **`matchmyfridge`**. Copy its **Database ID**.
+
+Then either:
+
+- **Dashboard only:** in the Pages project (Step 3) go to
+  **Settings → Functions → D1 database bindings** → add binding name
+  **`DB`** → database `matchmyfridge`. Apply migrations from your computer
+  once (Step 4), or
+- **Wrangler:** put the Database ID into `wrangler.toml`
+  (`database_id = "…"`, replacing `REPLACE_WITH_D1_DATABASE_ID`), commit,
+  and the binding is picked up from `wrangler.toml`. CLI alternative:
+  `npx wrangler d1 create matchmyfridge`.
+
+### Step 3 — Connect Pages to GitHub
+
+Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to
+Git** → repository **`priyanka747/Recipe-book-web`** → production branch
+`main`, then set exactly:
+
+| Setting | Value |
+|---|---|
+| Framework preset | None |
+| Build command | `npm run build:cloudflare` |
+| Build output directory | `dist` |
+| Root directory | `/` (leave blank) |
+| Node version | 20 or newer (`NODE_VERSION=20` env var if needed) |
+
+### Step 4 — Apply database migrations
+
+From a local clone (once, and again whenever a new `drizzle/*.sql` lands):
+
+```sh
+npm install
+npx wrangler login
+npm run db:migrate:remote   # applies drizzle/0001…0010 to D1
+```
+
+For local development instead: `npm run db:migrate:local` then
+`npm run dev:cloudflare` (Wrangler Pages dev on the built `dist/`).
+
+### Step 5 — Environment variables
+
+Pages project → **Settings → Environment variables** (Production, and
+Preview if you want testers on preview URLs). Names and meanings are in
+`.env.example`. **Paste secret values only into the Cloudflare dashboard —
+never into GitHub, chat, or this README.**
+
+| Variable | Type | Value for testers |
+|---|---|---|
+| `SITE_URL` | plain | `https://matchmyfridge.pages.dev` (your real pages.dev URL) |
+| `STRIPE_PUBLISHABLE_KEY` | plain | Stripe **test** publishable key (`pk_test_…`) |
+| `STRIPE_SECRET_KEY` | **secret/encrypted** | Stripe **test** secret key (`sk_test_…`) |
+| `STRIPE_WEBHOOK_SECRET` | **secret/encrypted** | webhook signing secret (`whsec_…`) |
+| `STRIPE_PRICE_PREMIUM_MONTHLY` | plain | test-mode monthly price ID (`price_…`) |
+| `STRIPE_PRICE_PREMIUM_YEARLY` | plain | test-mode yearly price ID (`price_…`) |
+| `PREMIUM_PRICE_MONTHLY_DISPLAY` | plain | e.g. `$4.99/month` — leave blank until prices are decided |
+| `PREMIUM_PRICE_YEARLY_DISPLAY` | plain | e.g. `$39.99/year` — leave blank until decided |
+| `PREMIUM_TRIAL_DAYS` | plain | `0` = no trial, or e.g. `14` |
+| `BILLING_GRACE_DAYS` | plain | `7` |
+
+If the Stripe variables are absent, checkout/portal return "payments are
+not enabled yet" and the pricing page says prices are announced at
+launch — **no charge can happen**. Test mode is the default; going live
+at launch is only swapping these values for live-mode ones.
+
+### Step 6 — Stripe setup (same pattern as the grocery project)
+
+1. Stripe Dashboard, **Test mode** on → **Product catalogue → Add
+   product**: "MatchMyFridge Premium", with a monthly and a yearly
+   recurring price. Copy both `price_…` IDs into the env vars above.
+2. **Developers → API keys**: copy the test publishable key and test
+   secret key into the Cloudflare env vars (Step 5).
+3. **Developers → Webhooks → Add endpoint**:
+   `https://matchmyfridge.pages.dev/api/billing/webhook` with events
+   `checkout.session.completed`, `customer.subscription.created`,
+   `customer.subscription.updated`, `customer.subscription.deleted`.
+   Copy the signing secret into `STRIPE_WEBHOOK_SECRET`.
+4. **Settings → Billing → Customer portal**: enable it (cancel/update
+   payment method) so "Manage billing" works.
+5. Test with card `4242 4242 4242 4242`, any future date/CVC: sign up →
+   Account tab → Upgrade → Stripe Checkout → back on the site as Premium
+   (the webhook writes the subscription; `GET /api/health` shows
+   `"payments":"test"`).
+
+### Step 7 — Deploy and test checklist
+
+**Deploy** (Pages → your project → Deployments → Retry/Redeploy, or push
+to `main`). You get a free `*.pages.dev` URL for testers. Check:
+
+- [ ] `GET /api/health` → `{"ok":true,…,"payments":"disabled"|"test"}`
+- [ ] Sign up, sign out, sign in; recovery code saved
+- [ ] Search "eggless vanilla cake" and "dal dhokli"; dietary filters
+      (eggless + vegan + gluten-free together) narrow correctly
+- [ ] Tick ingredients you have → match % updates; missing → shopping
+- [ ] Create a private recipe (only you see it), then make it public
+- [ ] Shopping tab: pick 2–3 recipes + servings → one combined list,
+      grouped by department, have-it subtracted; save a named list
+- [ ] Plan tab: schedule a week, copy week, swap meals, generate the
+      week's shopping list, open the meal-prep checklist and tick tasks
+- [ ] "Can't find it?" enquiry + Report/Feedback submit
+- [ ] Developer page: create an API key, call
+      `GET /api/v1/recipes?q=dal` with `Authorization: Bearer <key>`,
+      plus `/api/v1/shopping-list` and `/api/v1/meal-prep`
+- [ ] Account tab pricing: checkout disabled without keys; with test
+      keys, test-card upgrade → Premium status; admin can grant Premium
+      to a tester by email
+- [ ] Phone layout: bottom nav, no sideways scrolling, large tap targets
+
+### Launch later (not now)
+
+Buy **MatchMyFridge.com** right before launch → Pages → Custom domains →
+add it → set `SITE_URL=https://matchmyfridge.com`, regenerate
+sitemap/robots (`npm run gen-sitemap`), submit the sitemap in Google
+Search Console, and swap Stripe env vars to **live** keys/prices/webhook.
+Final Premium prices are decided then — they are env-configurable, not
+hardcoded.
+
+### Paid-ready structure (no real payments yet)
+
+- Plans: **Free** and **Premium**; entitlements are enforced in server
+  controllers (`server/src/billing.ts`), not just hidden in the UI:
+  Free = 10 collections, 3 API keys, free API quota; Premium = 50
+  collections, 10 API keys, Developer API starter quota included,
+  advanced exports, priority support. Admin accounts get Premium +
+  enterprise API quota.
+- `subscriptions` table: plan, status (`none`, `trialing`, `active`,
+  `past_due`, `grace`, `canceled`, `incomplete`, `admin_grant`),
+  provider/customer/subscription/price IDs, period end, trial end,
+  grace-until, cancel-at-period-end. `billing_events` makes webhook
+  handling idempotent. Trial, grace and cancel states are all honoured
+  when computing whether Premium is active.
+- Payment provider abstraction is Stripe-ready: Checkout + Customer
+  Portal + signature-verified webhooks in `cloudflare/worker.ts` /
+  `server/src/billing.ts`, disabled until keys are configured.
+- Admins can grant/revoke Premium for testers from the Account tab
+  (`adminGrantPremium` action) without Stripe.
+- Developer API plans (free/starter/growth/enterprise quotas) align with
+  account tiers: a key can never exceed the owner's entitlement.
+
+### Shopping list from recipes + weekly schedule & meal prep
+
+- **Shopping builder** (Shopping tab): select recipes from search, saved,
+  meal planner or recommendations; set servings each; one combined list
+  aggregates the same ingredient across recipes, converts units within
+  weight (g/kg/oz/lb) and volume (ml/l/tsp/tbsp/cup) using each
+  ingredient's `default_unit_type`, counts whole items rounded up,
+  subtracts your have-it inventory, marks Tier 0 assumed staples, groups
+  by Tier 1 department → Tier 2 group, and supports tick-off, quantity
+  edit, remove, share/print/copy, add-to-main-list and named lists saved
+  to the account (`shopping_lists` tables). Single-recipe "add missing"
+  still works. Dietary chips filter the picker (all must match).
+- **Weekly schedule** (Plan tab): Mon–Sun × breakfast/lunch/dinner/snack,
+  add from search/saved/recommendations with servings and dietary
+  filters, copy previous/next week, swap, change, remove — saved to the
+  account (`meal_plan.servings`). Generate the week's combined shopping
+  list (same aggregation, inventory subtracted, department-grouped).
+- **Meal prep after shopping**: prep sessions grouped by day/session —
+  wash/chop produce, soak/ferment, marinate, cook grains in batch, make
+  components/batters/sauces/blends, portion/store with fridge (cooked
+  3–4 days), freezer and use-by guidance, night-before and cooking-day
+  tasks, estimated prep minutes, tick-off checklist saved per week
+  (`prep_checks`), share/print, and browser reminders where supported.
+- API: `GET /api/v1/shopping-list?recipes=slug:servings,…&ingredients=have,ids`
+  and `GET /api/v1/meal-prep?recipes=slug:servings,…` (scope
+  `recipes:read`, dietary filter supported).
+
+### Notes and caveats
+
+- Password hashing uses PBKDF2; Cloudflare Workers caps iterations at
+  100,000, so new Cloudflare accounts hash at 100k (stored per account).
+  Accounts created in the Muse preview at a higher count cannot sign in
+  on Cloudflare until they use their recovery code, which rehashes.
+  Fresh D1 signups are unaffected.
+- `npm run typecheck` typechecks the Cloudflare build
+  (`cloudflare/tsconfig.json`); `npm run build:cloudflare` builds
+  `dist/` + `dist/_worker.js`.
+- Other targets still work from the same source: wrap the web build with
+  Capacitor for Android/iOS later; only `services/api.ts` would change.
 
 ## Configuration
 
-Environment-specific values (API base URL, app name, theme) belong in the
-hosting/config layer, never in models, views or controllers.
+Environment-specific values belong in the hosting layer (Cloudflare env
+vars above, `.env.example` documents them), never in models, views or
+controllers, and secrets never in the repo.
 
 ## 17 December 2026 expansion (v1.1.0-beta)
 
@@ -355,3 +548,59 @@ pages are in the sitemap with unique SEO titles.
   `canonical_name`, `synonyms`, `pantry_staple_tier`, `dietary_flags`,
   `substitution_group_id`, `default_unit_type`).
 - Documentation and GitHub export updated and secret-scanned again.
+
+## 17 December 2026 — daily batch (+57 unique recipes)
+
+- **Library: 911 → 968 recipes** (+57 new unique dishes in
+  `client/src/data/recipes-daily-2026-12-17.ts`); ingredients unchanged at
+  1,159 (every new recipe maps to the existing world catalogue, so no new
+  ingredient entries were needed).
+- **Copyright check before adding**: all 57 written in original wording —
+  traditional dish names and plain ingredient facts only, no copied recipe
+  text, headnotes, method wording or photos, no brand/trademark names in
+  titles. `bun scripts/check-copyright.ts` passes (968 recipes, 0 failures;
+  closest new-vs-existing wording similarity 5%).
+- **Uniqueness check**: no duplicate ids/titles against the 911-recipe
+  library or within the batch; ingredient-set and text-similarity review
+  found no renamed or near-duplicate variants.
+- **Coverage**: starters 4, snacks 3, mains 16, stir-fry 2, breakfast 3,
+  soups 4, salads 3, sides 2, breads 3, baking 2 (incl. a gluten-free +
+  eggless + dairy-free sorghum ginger loaf), cookies/biscuits 2, cakes 1,
+  pastries 1, pancakes 1, mug cakes 1, desserts 3, drinks 2, sauces 2,
+  spice blends 2 — across South Asian, East/Southeast Asian, Middle
+  Eastern, Mediterranean, European, African, Latin American and global
+  kitchens, vegetarian and non-vegetarian, with eggless, vegan,
+  gluten-free, dairy-free, nut-free, mustard-free and no-onion-garlic
+  variants tagged from ingredients.
+- Sitemap/robots and Developer API snapshot regenerated from the public
+  library (968 recipes, 1,159 ingredients); private recipes excluded.
+
+## 17 December 2026 — Cloudflare adapter + paid-ready + shopping/planner
+
+- **Cloudflare adapter** (`cloudflare/`): Pages + advanced-mode Worker +
+  D1 (binding `DB`, existing `drizzle/` migrations), `wrangler.toml`,
+  `.env.example`, security headers/CSP, SPA fallback, sitemap/robots.
+  Build command `npm run build:cloudflare`, output `dist`. The Muse SDK
+  is aliased to local shims at build time; the GitHub export has no SDK
+  dependency. API data split into ~300 KB chunks — no 5 MB file, nothing
+  too large for GitHub push. Free `pages.dev` URL for testers; domain
+  purchase still right before launch.
+- **Paid-ready, no real payments yet**: Free/Premium entitlements enforced
+  in controllers, `subscriptions` + `billing_events` tables
+  (migration 0009), Stripe Checkout/Portal/webhook wired behind env vars
+  (same setup pattern as the grocery project: publishable test key in
+  client config, `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` as Cloudflare
+  secrets, price IDs via env, test mode first, live by swapping env vars
+  at launch). Prices env-configurable, not hardcoded as decided.
+  Trial/grace/cancel states, admin grant Premium for testers, Developer
+  API quotas aligned with account tiers.
+- **Shopping list from recipes**: multi-recipe selection (search/saved/
+  planner/recommendations), servings per recipe, combined aggregation
+  with unit conversion, inventory subtraction, department grouping,
+  tick/edit/remove, share/print/copy, named lists saved to account
+  (migration 0010). `GET /api/v1/shopping-list` added.
+- **Weekly schedule + meal prep**: Mon–Sun slots with servings, copy
+  week, swap/remove, combined week shopping list, then meal-prep
+  sessions (wash/chop, soak/ferment, marinate, grains, components,
+  portion/store, use-by), saved checklist, estimates, share/print,
+  reminders. `GET /api/v1/meal-prep` added.

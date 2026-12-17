@@ -181,6 +181,9 @@ export function Docs(props: {
           <UL items={[
             <><strong>Favourites &amp; collections</strong> — save any recipe with ♥, and organise recipes into named collections from the Plan tab or a recipe page.</>,
             <><strong>Meal planner</strong> — plan breakfast, lunch, dinner and snacks for the next 7 days; tap a planned meal to open it, and send its missing ingredients to your shopping list.</>,
+            <><strong>Shopping list from recipes</strong> — on the Shopping tab, pick recipes you want to make from search, saved, meal planner or recommendations, set servings for each, and get one combined list: same ingredients merged, quantities converted (g/kg, ml/l, counts), what you already have subtracted, grouped by department. Tick off, edit quantities, remove items, share/print/copy, add it to your main shopping list, or save it as a named list on your account. Adding missing ingredients from a single recipe still works as before.</>,
+            <><strong>Weekly schedule & meal prep</strong> — on the Plan tab, schedule breakfast/lunch/dinner/snack for the whole week (Mon–Sun) from search, saved or recommendations, with servings per meal and dietary filters. Copy a whole week, swap meals, change or remove them. Then generate the week's combined shopping list, and after shopping follow the meal-prep plan: wash/chop, soak/ferment, marinate, cook grains, make batters/sauces/components, portion and store with fridge/freezer and use-by guidance, night-before and cooking-day sessions, estimated times, and a tick-off checklist saved to your account. Share/print the prep plan and turn on reminders where your device supports them.</>,
+            <><strong>Free & Premium</strong> — Free keeps the full library, matching, dietary filters, recipes, planner and shopping. Premium (being prepared for launch, Stripe test mode first — no payment is taken in this beta) adds up to 50 collections, advanced exports, priority support and the Developer API starter quota. Prices are announced at launch; testers may receive Premium by admin grant. See Plans on the Account tab.</>,
             <><strong>Leftovers &amp; expiry</strong> — set expiry dates on ingredients you have; “Use it up” suggests recipes that use what's expiring soonest, ranked by your match.</>,
             <><strong>Barcode scanning</strong> — on devices/browsers that support it, scan a product barcode to add an ingredient; otherwise type the name (manual fallback always works).</>,
             <><strong>Offline</strong> — your saved recipes, shopping list and last-seen state are cached on the device, so they stay readable without a connection. Changes sync when you're back online.</>,
@@ -421,7 +424,15 @@ export function Docs(props: {
 
         {section === "Changelog" && (<>
           <H>Changelog</H>
-          <h3 className="mt-3 font-display text-xl">17 December 2026 — copyright, regions, connected recipes, encyclopedias, recommendations & API</h3>
+          <h3 className="mt-3 font-display text-xl">17 December 2026 — daily batch: 57 new unique recipes</h3>
+          <UL items={[
+            `Library grew from 911 to ${LIBRARY.length} recipes (+57 new unique dishes) with ${INGREDIENTS.length} world ingredients. Every recipe was written in original words and copyright-checked before adding — traditional dish names and plain ingredient facts only, no copied text, headnotes or photos, and no brand names in titles.`,
+            "Uniqueness checked against the full library first: no duplicate names or slugs, and no renamed or near-duplicate variants — each dish has its own ingredient combination and method.",
+            "Coverage rotated across starters, snacks, mains, stir-fry, breakfast, soups, salads, sides, breads, baking, cookies/biscuits, cakes and loaves, pastries, pancakes, mug cakes, desserts, drinks, sauces and spice blends, from South Asian, East and Southeast Asian, Middle Eastern, Mediterranean, European, African, Latin American and global kitchens.",
+            "Dietary variants throughout — vegetarian and non-vegetarian, eggless, vegan, gluten-free, dairy-free, nut-free, mustard-free and no-onion-garlic — with tags derived from ingredients so free-from claims are never overstated.",
+            "Sitemap, search, filters and the Developer API snapshot regenerated from the public library; private recipes stay out of indexing as always.",
+          ]} />
+          <h3 className="mt-4 font-display text-xl">17 December 2026 — copyright, regions, connected recipes, encyclopedias, recommendations & API</h3>
           <UL items={[
             `Library now ${LIBRARY.length} recipes and ${INGREDIENTS.length} ingredients. Copyright check before adding: rights declaration, source credit, photo rights and a near-verbatim wording scan, enforced in the form and again on the server.`,
             "Dal Dhokli added (searchable as dal dhokli / daal dhokli / dal dhokali), plus comprehensive Gujarati, Punjabi and South Indian coverage with cuisine collections.",
