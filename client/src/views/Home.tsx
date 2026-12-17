@@ -22,6 +22,8 @@ export function Home(props: {
   shoppingCount: number;
   onOpen: (r: Recipe) => void;
   onAuth: () => void;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
   onAccount: () => void;
   onCreate: () => void;
   loading: boolean;
@@ -335,6 +337,22 @@ export function Home(props: {
             <p className="font-display text-xl">MatchMy<span className="text-[var(--accent)]">Fridge</span></p>
             <p className="text-xs font-extrabold text-[var(--dim)]">What should I cook today? Cook from what you have. No more wastage.</p>
           </div>
+          <button type="button" onClick={props.onToggleTheme}
+            aria-label={props.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={props.theme === "dark"}
+            title={props.theme === "dark" ? "Light mode" : "Dark mode"}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
+            {props.theme === "dark" ? (
+              <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+            ) : (
+              <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+              </svg>
+            )}
+          </button>
           {props.account ? (
             <button type="button" onClick={props.onAccount} aria-label={`My account, signed in as ${props.account.name}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--basil)] text-base font-black text-white">
               {props.account.name.charAt(0).toUpperCase()}
