@@ -3,7 +3,11 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { applyTheme, loadTheme } from "./models/theme";
 import "./theme.css";
+
+// Set light/dark before first paint: saved choice, else system setting.
+applyTheme(loadTheme());
 
 const rootEl = document.querySelector<HTMLElement>("[data-generated-space-root]");
 if (!rootEl) {

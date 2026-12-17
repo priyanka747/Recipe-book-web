@@ -21,6 +21,7 @@ import { TECHNIQUE_BY_ID } from "./models/techniques";
 import { APP_VERSION } from "./models/recipe";
 import { registerCustomIngredients } from "./models/dietary";
 import { loadLang, saveLang, t, type Lang } from "./models/i18n";
+import { loadTheme, saveTheme, type ThemeMode } from "./models/theme";
 import { applyPageSeo } from "./services/seo";
 
 type View = "home" | "detail" | "create" | "shopping" | "account" | "plan" | "docs" | "encyclopedia" | "techniques" | "developer";
@@ -61,6 +62,12 @@ export function App() {
   };
   const [lang, setLangState] = useState<Lang>(() => loadLang());
   const setLang = (l: Lang) => { setLangState(l); saveLang(l); };
+  const [theme, setThemeState] = useState<ThemeMode>(() => loadTheme());
+  const toggleTheme = () => {
+    const next: ThemeMode = theme === "dark" ? "light" : "dark";
+    setThemeState(next);
+    saveTheme(next);
+  };
   const [online, setOnline] = useState(() => navigator.onLine);
   useEffect(() => {
     const on = () => setOnline(true);
@@ -248,6 +255,8 @@ export function App() {
             shoppingCount={shopping.filter((i) => !i.done).length}
             onOpen={(r) => openRecipe(r.ref)}
             onAuth={() => setAuthOpen(true)}
+            theme={theme}
+            onToggleTheme={toggleTheme}
             onAccount={() => setView("account")}
             onTechniques={() => { setTechniqueId(""); setView("techniques"); }}
             shoppingIds={new Set(shopping.map((i) => i.ingredientId))}

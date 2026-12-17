@@ -8,12 +8,20 @@
 
 type FieldAttrs = Record<string, string | number | boolean | undefined>;
 
-const fieldProxy: unknown = new Proxy(function () { /* callable no-op */ }, {
-  get: () => fieldProxy,
-  apply: () => fieldProxy,
-  ownKeys: () => [],
-  getOwnPropertyDescriptor: () => undefined,
-});
+// The target must be a plain object, NOT a function: spreading
+// {...FIELDS.signup.name} enumerates own keys, and a function target has
+// non-configurable own keys ("length", "name", "arguments", …) that the
+// ownKeys trap is required to report — returning [] for them throws a
+// TypeError at render time, which blanked the whole page as soon as any
+// form using FIELDS (starting with the sign-in modal) opened.
+const fieldProxy: unknown = new Proxy(
+  {},
+  {
+    get: (_target, prop) => (typeof prop === "symbol" ? undefined : fieldProxy),
+    ownKeys: () => [],
+    getOwnPropertyDescriptor: () => undefined,
+  },
+);
 
 type RequestFields<T> = T extends { shape: infer Shape }
   ? { readonly [F in keyof Shape]: RequestFields<Shape[F]> & FieldAttrs }

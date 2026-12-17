@@ -34,8 +34,27 @@
   --space-accent: var(--accent);
 }
 
+/* Dark palette: applied when the header toggle (or, before any choice is
+   saved, the system setting via models/theme.ts) sets data-theme="dark".
+   The media query below is the no-JS fallback only. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #201511;
+  --surface: #2d1e17;
+  --surface2: #3a271c;
+  --text: #fdf0e2;
+  --dim: #c9a68d;
+  --border: #4a3426;
+  --accent: #f0684f;
+  --on-accent: #2b120b;
+  --basil: #7cc98a;
+  --basil-bg: #233d26;
+  --turmeric: #f0b45c;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #201511;
     --surface: #2d1e17;
     --surface2: #3a271c;
