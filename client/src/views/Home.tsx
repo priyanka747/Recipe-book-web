@@ -417,7 +417,7 @@ export function Home(props: {
             <label className="sr-only" htmlFor="ingredient-search">Search ingredients</label>
             <div className="mt-3 flex gap-2">
               <input id="ingredient-search" value={ingQuery} onChange={(e) => { setIngQuery(e.target.value); setIngShow(90); }} placeholder={`Search ${INGREDIENTS.length} world ingredients…`} className={`${inputCls} flex-1 !rounded-full`} />
-              <button type="button" aria-label="Voice input for ingredients" aria-pressed={listening}
+              <button type="button" aria-label="Voice search" title="Voice search" aria-pressed={listening}
                 onClick={() => {
                   const SR = (window as unknown as { SpeechRecognition?: new () => { lang: string; onresult: ((e: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void) | null; onend: (() => void) | null; start: () => void }; webkitSpeechRecognition?: new () => { lang: string; onresult: ((e: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void) | null; onend: (() => void) | null; start: () => void } }).SpeechRecognition
                     ?? (window as unknown as { webkitSpeechRecognition?: new () => { lang: string; onresult: ((e: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void) | null; onend: (() => void) | null; start: () => void } }).webkitSpeechRecognition;
@@ -429,11 +429,14 @@ export function Home(props: {
                   rec.onend = () => setListening(false);
                   rec.start();
                 }}
-                className={`shrink-0 rounded-full border px-3.5 py-2 text-sm font-extrabold ${listening ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]" : "border-[var(--border)] bg-[var(--surface)]"}`}>
-                {listening ? "Listening…" : "🎙 Voice"}
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${listening ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]" : "border-[var(--border)] bg-[var(--surface)]"}`}>
+                <svg aria-hidden viewBox="0 0 24 24" className={`h-5 w-5 ${listening ? "animate-pulse" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="9" y="3" width="6" height="11" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" />
+                </svg>
               </button>
             </div>
-            <p className="mt-1 text-xs font-bold text-[var(--dim)]">Tap Voice and say an ingredient (where your browser supports it), or type to search.</p>
+            <p className="mt-1 text-xs font-bold text-[var(--dim)]">Tap the microphone and say an ingredient (where your browser supports it), or type to search.</p>
             <button type="button" onClick={() => props.onEncyclopedia(ingQuery.trim() ? (pillList[0]?.id ?? "") : "")}
               className="mt-2 mr-2 rounded-full bg-[var(--text)] px-4 py-2 text-sm font-extrabold text-[var(--bg)]">
               📖 Ingredient encyclopedia
