@@ -20,6 +20,7 @@ export function AuthModal({ onClose, onSignedIn }: { onClose: () => void; onSign
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const submit = useMutation({
     mutationFn: async () => {
@@ -44,6 +45,60 @@ export function AuthModal({ onClose, onSignedIn }: { onClose: () => void; onSign
     onSuccess: (data) => setInfo(data.message),
     onError: () => setInfo("If an account exists for that email, a reset link will be sent once email delivery is configured."),
   });
+
+  // After a successful sign-up (or password reset) the form is gone: only
+  // the one-time recovery code, a copy button, the save-it warning and
+  // Continue. Continue signs the new user in and closes the modal.
+  if (recoveryCode) {
+    const copyCode = async () => {
+      try {
+        await navigator.clipboard.writeText(recoveryCode);
+        setCopied(true);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = recoveryCode;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); setCopied(true); } catch { setCopied(false); }
+        ta.remove();
+      }
+    };
+    return (
+      <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Save your recovery code">
+        <div className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-[var(--surface)] p-6 pb-safe sm:rounded-3xl">
+          <h2 className="font-display text-3xl">{pending ? "Account created 🎉" : "Password reset"}</h2>
+          <p className="mt-1 text-sm font-bold text-[var(--dim)]">
+            {pending ? `Welcome${pending.name ? `, ${pending.name}` : ""}! One last step before you start cooking.` : "Sign in with your new password once you've saved the code below."}
+          </p>
+          <div className="mt-4 rounded-2xl bg-[var(--basil-bg)] p-4" role="status">
+            <p className="font-extrabold text-[var(--basil)]">Save your recovery code</p>
+            <p className="mt-2 break-all font-mono text-xl font-black tracking-wider">{recoveryCode}</p>
+            <p className="mt-2 text-sm font-bold text-[var(--dim)]">
+              ⚠️ This code is shown <strong>only once</strong>. If you forget your password, this code is the only way to reset it.
+              Save it in your password manager or somewhere safe — do not share it with anyone.
+            </p>
+            <button type="button" onClick={() => void copyCode()} className="mt-3 rounded-full border border-[var(--basil)] px-5 py-2.5 font-extrabold text-[var(--basil)]">
+              {copied ? "Copied ✓" : "Copy recovery code"}
+            </button>
+          </div>
+          {info && <p role="status" className="mt-3 rounded-2xl bg-[var(--surface2)] p-3 text-sm font-bold">{info}</p>}
+          <button
+            type="button"
+            onClick={() => {
+              const p = pending;
+              setRecoveryCode("");
+              setPending(null);
+              if (p) onSignedIn(p.token, p.name);
+              else { setMode("signin"); setPassword(""); }
+            }}
+            className="mt-4 w-full rounded-full bg-[var(--accent)] py-3.5 text-base font-extrabold text-[var(--on-accent)]"
+          >
+            I've saved it — continue
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={mode === "signup" ? "Create your account" : mode === "reset" ? "Reset your password" : "Sign in"}>
@@ -109,14 +164,6 @@ export function AuthModal({ onClose, onSignedIn }: { onClose: () => void; onSign
                 Email me a reset link instead
               </button>
             </>
-          )}
-          {recoveryCode && (
-            <div className="rounded-2xl bg-[var(--basil-bg)] p-4" role="status">
-              <p className="font-extrabold text-[var(--basil)]">Save your recovery code</p>
-              <p className="mt-1 font-mono text-lg font-black tracking-wider">{recoveryCode}</p>
-              <p className="mt-1 text-sm font-bold text-[var(--dim)]">This is shown once. If you forget your password, this code is how you reset it. Keep it somewhere safe.</p>
-              <button type="button" onClick={() => { setRecoveryCode(""); if (pending) onSignedIn(pending.token, pending.name); else onClose(); }} className="mt-3 rounded-full bg-[var(--basil)] px-5 py-2.5 font-extrabold text-white">I've saved it — continue</button>
-            </div>
           )}
           {info && <p role="status" className="rounded-2xl bg-[var(--surface2)] p-3 text-sm font-bold">{info}</p>}
           {error && <p role="alert" className="rounded-2xl bg-[#fde8e4] p-3 text-sm font-bold text-[#b3352a]">{error}</p>}
