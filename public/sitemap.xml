@@ -9,35 +9,7 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/category/starters</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/category/main-course</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/category/stir-fry</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/category/breakfast</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/category/soups</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/category/salads</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/category/snacks</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/category/sides</loc>
+    <loc>https://matchmyfridge.com/#/category/baking</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -45,11 +17,7 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/category/baking</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/category/cookies</loc>
+    <loc>https://matchmyfridge.com/#/category/breakfast</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -57,15 +25,11 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/category/pastries</loc>
+    <loc>https://matchmyfridge.com/#/category/components</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/category/pancakes</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/category/mug-cakes</loc>
+    <loc>https://matchmyfridge.com/#/category/cookies</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -77,7 +41,39 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
+    <loc>https://matchmyfridge.com/#/category/main-course</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/category/mug-cakes</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/category/pancakes</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/category/pastries</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/category/salads</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
     <loc>https://matchmyfridge.com/#/category/sauces-dips</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/category/sides</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/category/snacks</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/category/soups</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -85,7 +81,35 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/category/components</loc>
+    <loc>https://matchmyfridge.com/#/category/starters</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/category/stir-fry</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/baked</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/biscuits</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/bread</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/cake</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/component</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/cookies</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -93,7 +117,55 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/dish-type/soup</loc>
+    <loc>https://matchmyfridge.com/#/dish-type/dessert</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/dip-sauce</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/drink</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/energy-bars</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/grilled-roasted</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/loaf</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/muffins</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/mug-cake</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/other</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/pancake</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/pasta-noodles</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/pastry</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/dish-type/rice-dish</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -105,67 +177,11 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/dish-type/pasta-noodles</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/rice-dish</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/stir-fry</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/grilled-roasted</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/baked</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/cake</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/cookies</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/biscuits</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/muffins</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/energy-bars</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/loaf</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/bread</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/drink</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/dip-sauce</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
     <loc>https://matchmyfridge.com/#/dish-type/snack</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/dish-type/dessert</loc>
+    <loc>https://matchmyfridge.com/#/dish-type/soup</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -173,47 +189,7 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/dish-type/pastry</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/pancake</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/mug-cake</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/component</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/dish-type/other</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/cuisine/south-asian</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/cuisine/east-asian</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/cuisine/southeast-asian</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/cuisine/middle-eastern</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/cuisine/mediterranean</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://matchmyfridge.com/#/cuisine/european</loc>
+    <loc>https://matchmyfridge.com/#/dish-type/stir-fry</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -221,7 +197,27 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
+    <loc>https://matchmyfridge.com/#/cuisine/east-asian</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/cuisine/european</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/cuisine/global</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
     <loc>https://matchmyfridge.com/#/cuisine/latin-american</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/cuisine/mediterranean</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/cuisine/middle-eastern</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -229,7 +225,11 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://matchmyfridge.com/#/cuisine/global</loc>
+    <loc>https://matchmyfridge.com/#/cuisine/south-asian</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/cuisine/southeast-asian</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -5357,6 +5357,26 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
+    <loc>https://matchmyfridge.com/#/ingredients/dried-limes</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/ingredients/taro-leaves</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/ingredients/purple-corn</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/ingredients/keluak</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/ingredients/lumpia-wrappers</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
     <loc>https://matchmyfridge.com/#/recipe/palak-paneer</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
@@ -9938,6 +9958,474 @@
   </url>
   <url>
     <loc>https://matchmyfridge.com/#/recipe/thandai</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/dolmades-stuffed-grape-leaves</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/tiropita-cheese-phyllo-pie</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/keftedes-greek-meatballs</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/shopska-salad</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/larb-gai-thai-chicken-salad</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/bissara-fava-bean-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/mercimek-corbasi-red-lentil-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/fasolada-greek-bean-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/caldo-verde-portuguese-kale-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/ful-medames-fava-beans</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/cilbir-turkish-poached-eggs-yogurt</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/kuku-sabzi-persian-herb-frittata</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/arroz-caldo-chicken-rice-porridge</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/baghrir-moroccan-semolina-pancakes</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/msemen-moroccan-layered-flatbread</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/roti-canai-malaysian-flatbread</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/simit-turkish-sesame-rings</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/ghormeh-sabzi-persian-herb-stew</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/zereshk-polo-ba-morgh-barberry-rice-chicken</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/lahmacun-turkish-flatbread</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/briam-greek-roasted-vegetables</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/pastitsio-greek-baked-pasta</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/waakye-ghanaian-rice-and-beans</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/domoda-gambian-peanut-stew</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/kuku-paka-kenyan-coconut-chicken</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/matoke-ugandan-plantain-beef-stew</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/ndole-cameroonian-peanut-greens-stew</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/sosaties-south-african-lamb-skewers</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/nikujaga-japanese-beef-potato-stew</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/oyakodon-chicken-egg-rice-bowl</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/sinigang-na-baboy-pork-tamarind-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/bicol-express-pork-coconut-chilli</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/bun-cha-vietnamese-grilled-pork-noodles</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/dakgalbi-korean-spicy-chicken-stir-fry</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/mee-goreng-malaysian-fried-noodles</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/gomen-ethiopian-collard-greens</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/sukuma-wiki-kenyan-kale</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/ugali-kenyan-cornmeal</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/puff-puff-nigerian-doughnuts</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/chin-chin-nigerian-crunchy-snack</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/mandazi-kenyan-coconut-doughnuts</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/maamoul-date-cookies</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/barazek-sesame-pistachio-biscuits</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/pasteli-greek-sesame-honey-bars</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/olive-oil-citrus-loaf</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/muhallabia-milk-pudding</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/melktert-south-african-milk-tart</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/koeksisters-syrup-doughnuts</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/klepon-pandan-rice-balls</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/bibingka-coconut-rice-cake</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/doogh-persian-yogurt-drink</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/sekanjabin-mint-vinegar-drink</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/cendol-malaysian-pandan-jelly-drink</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/toum-lebanese-garlic-sauce</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/khmeli-suneli-georgian-spice-blend</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/gomashio-sesame-salt</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/preserved-lemons-moroccan</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/aji-de-gallina-peruvian-chicken</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/papa-a-la-huancaina</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/cochinita-pibil-yucatan-pork</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/sancocho-dominicano</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/mofongo-mashed-plantain</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/congri-cuban-black-beans-rice</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/cuban-picadillo-beef</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/ackee-and-saltfish</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/jamaican-curry-goat</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/trinidad-doubles</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/trinidad-callaloo-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/brazilian-vatapa-shrimp</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/tembleque-coconut-pudding</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/eggless-plantain-coconut-muffins</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/chicha-morada-purple-corn-drink</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/holubtsi-ukrainian-cabbage-rolls</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/pelmeni-siberian-meat-dumplings</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/syrniki-tvorog-pancakes</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/olivier-salad-russian</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/vegetarian-shchi-sauerkraut-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/polish-bigos-hunters-stew</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/hungarian-lecso-pepper-stew</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/serbian-cevapi-grilled-meat</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/lithuanian-cepelinai-potato-dumplings</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/cherry-varenyky-ukrainian</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/russian-pryaniki-honey-spice-cookies</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/polish-makowiec-poppy-seed-roll</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/georgian-khinkali-soup-dumplings</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/georgian-lobio-kidney-bean-stew</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/georgian-satsivi-chicken-walnut</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/georgian-adjika-chilli-walnut-paste</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/georgian-churchkhela-walnut-candy</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/uzbek-plov-lamb-carrot-rice</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/lagman-noodles-beef-peppers</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/uzbek-samsa-lamb-pastries</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/kazakh-beshbarmak-beef-noodles</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/kyrgyz-ashlyam-fu-cold-noodles</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/tajik-qurutob-bread-yogurt-salad</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/armenian-harissa-chicken-wheat</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/azerbaijani-qutab-herb-flatbreads</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/kazakh-baursak-fried-dough</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/uzbek-lamb-shashlik-skewers</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/filipino-pancit-canton</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/lumpia-shanghai-pork-spring-rolls</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/filipino-tinola-chicken-papaya-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/filipino-sisig-pork-calamansi</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/filipino-laing-taro-leaves-coconut</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/filipino-puto-steamed-rice-cakes</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/filipino-turon-banana-jackfruit-rolls</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/ube-halaya-purple-yam-jam</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/indonesian-soto-ayam-turmeric-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/indonesian-opor-ayam-coconut-chicken</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/indonesian-sayur-asem-tamarind-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/indonesian-martabak-manis</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/indonesian-dadar-gulung-pandan-crepes</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/indonesian-rawon-beef-black-nut-soup</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/jamu-kunyit-asam-turmeric-drink</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/filipino-polvoron-milk-cookies</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/indonesian-lapis-legit-spiced-layer-cake</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matchmyfridge.com/#/recipe/hawaiian-haupia-coconut-pudding</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>
