@@ -238,3 +238,73 @@
   29 nut-free, 8 vegan/dairy-free, 81 Jain.
 - "Indian Sweets & Mithai" collection added; sitemap/robots and API
   snapshot regenerated; Docs changelog, README and GitHub export updated.
+
+## 18 December 2026 — daily batch (+57 unique recipes)
+- Starting library verified at 1,146 recipes / 1,176 ingredients (no
+  duplicate ids/titles). Added 57 new recipes in
+  `client/src/data/recipes-daily-2026-12-18.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`; new total 1,203 recipes. One new
+  catalogue ingredient in `client/src/data/ingredients-world.ts` (dried
+  limes/loomi, for ghormeh sabzi) with aliases, origin and encyclopedia
+  note; 3-tier hierarchy, canonical name/synonyms, pantry staple tier,
+  dietary flags and default unit type derive in `models/hierarchy.ts` /
+  `models/dietary.ts` as for the rest of the catalogue. Ingredient total
+  1,177.
+- Copyright: authored in original wording; traditional dish names and
+  plain ingredient facts only, no copied text/headnotes/photos, no brand
+  names in titles, no external source to credit. Gate
+  `bun scripts/check-copyright.ts` passes (1,203 checked, 0 failures);
+  closest new-vs-existing text similarity 7% (8-word shingles), well
+  under the 55% warning line.
+- Uniqueness: id/title checks against all 1,146 existing recipes and
+  within the batch (0 duplicates); ingredient-set Jaccard review
+  confirmed distinct dishes, not renamed variants (highest pair is two
+  simple yeasted doughs, msemen vs puff puff, sharing pantry staples).
+- Coverage: 19 courses (mains 16; soups/breakfast 4 each; starters,
+  breads, sides, snacks, baking, desserts, drinks 3 each; salads,
+  stir-fry, spice blends 2 each; pancakes, cookies, pastries, cakes,
+  sauces, components 1 each) across 6 regions, leaning African (19),
+  Middle Eastern (13) and Southeast Asian (10) to rebalance a
+  South-Asian-heavy library; 38 vegetarian / 19 non-vegetarian, with
+  eggless, vegan, gluten-free, dairy-free, nut-free, mustard-free and
+  no-onion-garlic variants derived from ingredients in `dietary.ts`.
+- Sitemap/robots (`scripts/gen-sitemap.ts`, 2,543 URLs) and Developer
+  API snapshot (`scripts/sync-api-data.ts`) regenerated from the public
+  library only; private recipes remain excluded from indexing.
+
+## 19 December 2026 — daily batch (+60 unique recipes)
+- Starting library verified at 1,203 recipes / 1,177 ingredients (no
+  duplicate ids/titles; no build/edit running when checked). Added 60 new
+  recipes in `client/src/data/recipes-daily-2026-12-19.ts`, wired into
+  `LIBRARY` in `client/src/models/recipe.ts`; new total 1,263 recipes.
+  Four new catalogue ingredients in `client/src/data/ingredients-world.ts`
+  (taro/dasheen leaves, purple corn/maíz morado, keluak, lumpia wrappers)
+  with aliases, origin and encyclopedia notes; 3-tier hierarchy, canonical
+  name/synonyms, pantry staple tier, dietary flags, substitution groups
+  (leafy-greens, tree-nuts, new wrappers group) and default unit type
+  derive in `models/hierarchy.ts` / `models/dietary.ts` as for the rest of
+  the catalogue. Ingredient total 1,181.
+- Copyright: authored in original wording; traditional dish names and
+  plain ingredient facts only, no copied text/headnotes/photos, no brand
+  names in titles, no external source to credit. Gate
+  `bun scripts/check-copyright.ts` passes (1,263 checked, 0 failures);
+  closest new-vs-existing text similarity 10% (8-word shingles), well
+  under the 55% warning line.
+- Uniqueness: id/title checks against all 1,203 existing recipes and
+  within the batch (0 duplicates); ingredient-set Jaccard review
+  confirmed distinct dishes, not renamed variants (highest pair is
+  baursak vs dinner rolls, two simple yeasted doughs sharing staples).
+- Coverage: 17 courses (mains 20; soups 8; desserts 7; sides 3; starters,
+  breakfast, snacks, salads, stir-fry, baking, cookies, breads, drinks 2
+  each; pancakes, pastries, cakes, spice blends 1 each) across 5 regions,
+  leaning Latin American/Caribbean (15), Eastern European/Caucasus (17),
+  Central Asian (10, filed under Middle Eastern in the region taxonomy)
+  and Filipino/Indonesian/Pacific (18) after yesterday's African/Middle
+  Eastern/Mediterranean rotation; 32 vegetarian / 28 non-vegetarian,
+  with eggless (44), vegan (17), gluten-free (31), dairy-free (40),
+  nut-free (41), mustard-free (59) and no-onion-garlic (19) variants
+  derived from ingredients in `dietary.ts`.
+- Sitemap/robots (`scripts/gen-sitemap.ts`, 2,607 URLs) and Developer
+  API snapshot (`scripts/sync-api-data.ts`, 1,263 recipes / 1,181
+  ingredients) regenerated from the public library only; private recipes
+  remain excluded from indexing.

@@ -243,7 +243,7 @@ export function App() {
           You're offline — showing your saved recipes and shopping list from this device{cachedState ? ` (${cachedState.saved.length} saved, ${cachedState.shopping.length} shopping items cached)` : ""}. Changes will sync when you reconnect.
         </p>
       )}
-      <main className="w-full px-4 pb-28 sm:px-6 lg:px-10 xl:px-14">
+      <main className="w-full px-4 pb-4 sm:px-6 lg:px-10 xl:px-14">
         {view === "home" && (
           <Home
             recipes={allRecipes}
@@ -450,7 +450,7 @@ export function App() {
         className="fixed bottom-safe-offset-20 right-3 z-40 rounded-full bg-[var(--text)] px-4 py-2.5 text-sm font-extrabold text-[var(--bg)] shadow-lg">
         Report / Feedback
       </button>
-      <footer className="w-full px-4 pb-24 text-center text-xs font-bold text-[var(--dim)] sm:px-6 lg:px-10 xl:px-14">
+      <footer className="w-full px-4 pb-20 text-center text-xs font-bold text-[var(--dim)] sm:px-6 lg:px-10 xl:px-14">
         <div className="mb-2 flex flex-wrap items-center justify-center gap-2">
           <button type="button" onClick={() => setEnquiry({ preset: "" })} className="rounded-full bg-[var(--basil)] px-5 py-2.5 text-sm font-extrabold text-white">
             Can't find it? Suggest a missing ingredient or recipe
