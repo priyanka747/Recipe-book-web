@@ -676,3 +676,60 @@ pages are in the sitemap with unique SEO titles.
   new-vs-existing wording similarity 20%).
 - Sitemap/robots and Developer API snapshot regenerated from the public
   library; GitHub export refreshed and secret-scanned.
+
+## 18 December 2026 — daily batch (+57 unique recipes)
+
+- **Library: 1,146 → 1,203 recipes** (+57 new dishes in
+  `client/src/data/recipes-daily-2026-12-18.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients 1,176 → 1,177 (+1 in
+  `client/src/data/ingredients-world.ts`: dried limes/loomi, with aliases,
+  origin, encyclopedia note and derived hierarchy/dietary flags).
+- **Rotation**: the library was South-Asian-heavy, so this batch leans
+  African (19), Middle Eastern (13), Southeast Asian (10), Mediterranean
+  (8), East Asian (4) and European (3), across 19 courses — starters,
+  salads, soups, breakfast, pancakes, breads, mains (16), stir-fry, sides,
+  snacks, cookies, baking (biscuits, energy bars, loaf), desserts,
+  pastries, cakes, drinks, sauces, spice blends and components.
+- **Uniqueness**: id/title checks against all 1,146 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants.
+- **Dietary**: 38 vegetarian / 19 non-vegetarian; eggless 47, vegan 21,
+  gluten-free 33, dairy-free 41, nut-free 43, mustard-free 57,
+  no-onion-garlic 24 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 57 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `bun scripts/check-copyright.ts` passes (1,203 recipes, 1,177
+  ingredients, 0 failures; closest new-vs-existing wording similarity 7%).
+- Sitemap regenerated (2,543 URLs) and Developer API snapshot regenerated
+  from the public library; private recipes remain excluded from indexing.
+
+## 19 December 2026 — daily batch (+60 unique recipes)
+
+- **Library: 1,203 → 1,263 recipes** (+60 new dishes in
+  `client/src/data/recipes-daily-2026-12-19.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients 1,177 → 1,181 (+4 in
+  `client/src/data/ingredients-world.ts`: taro/dasheen leaves, purple corn,
+  keluak and lumpia wrappers, with aliases, origin, encyclopedia notes and
+  derived hierarchy/dietary flags; taro leaves and keluak added to their
+  substitution groups, plus a new wrappers substitution group).
+- **Rotation**: after yesterday's African/Middle Eastern/Mediterranean lean,
+  this batch leans Latin American/Caribbean (15), Eastern
+  European/Caucasus (17), Central Asian (10) and
+  Filipino/Indonesian/Pacific (18), across 17 courses — mains (20), soups
+  (8), desserts (7), sides, snacks, starters, breakfast, salads, stir-fry,
+  baking (muffins, poppy-seed loaf), cookies/biscuits, cakes, pastries,
+  pancakes, breads, drinks and a spice paste.
+- **Uniqueness**: id/title checks against all 1,203 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants
+  (highest ingredient-set overlap is baursak vs dinner rolls, two simple
+  yeasted doughs sharing pantry staples).
+- **Dietary**: 32 vegetarian / 28 non-vegetarian; eggless 44, vegan 17,
+  gluten-free 31, dairy-free 40, nut-free 41, mustard-free 59,
+  no-onion-garlic 19 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 60 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `bun scripts/check-copyright.ts` passes (1,263 recipes, 1,181
+  ingredients, 0 failures; closest new-vs-existing wording similarity 10%).
+- Sitemap regenerated (2,607 URLs) and Developer API snapshot regenerated
+  from the public library; private recipes remain excluded from indexing.

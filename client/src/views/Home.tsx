@@ -325,7 +325,7 @@ export function Home(props: {
   return (
     <div>
       <header className="pt-safe">
-        <div className="mt-3 flex items-center gap-2.5" aria-label="MatchMyFridge">
+        <div className="mt-2 flex items-center gap-2.5" aria-label="MatchMyFridge">
           <svg aria-hidden viewBox="0 0 48 48" className="h-10 w-10 shrink-0">
             <rect x="2" y="2" width="44" height="44" rx="12" fill="#d64533" />
             <path d="M24 13c-3-2.4-7.5-3.2-12-3.2v25c4.5 0 9 .8 12 3.2 3-2.4 7.5-3.2 12-3.2v-25c-4.5 0-9 .8-12 3.2Z" fill="#fff6e9" />
@@ -363,22 +363,9 @@ export function Home(props: {
             </button>
           )}
         </div>
-        <div className="relative mt-3 overflow-hidden rounded-3xl border border-[var(--border)]">
-          <HeroArt />
-          <div className="relative flex min-h-44 flex-col justify-center p-5 sm:min-h-56 sm:p-7">
-            <div className="max-w-[72%] rounded-3xl bg-[#fff6e9]/85 p-4 backdrop-blur-[2px] sm:max-w-md sm:p-5 lg:max-w-2xl">
-              <h1 className="font-display text-3xl leading-tight text-[#2b1d16] sm:text-4xl">{L("heroTitle")}</h1>
-              <p className="mt-1.5 text-sm font-bold text-[#7a5f52]">{L("heroSub")}</p>
-              <div className="mt-3 flex flex-wrap gap-2" aria-hidden>
-                <span className="rounded-full bg-[#d64533] px-3 py-1 text-xs font-black text-white">7/9 · 78% match</span>
-                <span className="rounded-full bg-[#2f7d3b] px-3 py-1 text-xs font-black text-white">No more wastage</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </header>
 
-      <div className="mt-5 md:flex md:items-start md:gap-5">
+      <div className="mt-3 md:flex md:items-start md:gap-5">
         <aside aria-label="Recipe filters"
           className="sticky top-4 hidden max-h-[calc(100dvh-2rem)] w-72 shrink-0 overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 md:block lg:w-80">
           {renderFilters("sidebar")}
@@ -561,6 +548,20 @@ export function Home(props: {
           onFeedback={props.onRecFeedback}
         />
       )}
+        </div>
+      </div>
+
+      <div className="relative mt-4 overflow-hidden rounded-3xl border border-[var(--border)]">
+        <HeroArt />
+        <div className="relative flex min-h-44 flex-col justify-center p-5 sm:min-h-56 sm:p-7">
+          <div className="max-w-[72%] rounded-3xl bg-[#fff6e9]/85 p-4 backdrop-blur-[2px] sm:max-w-md sm:p-5 lg:max-w-2xl">
+            <h1 className="font-display text-3xl leading-tight text-[#2b1d16] sm:text-4xl">{L("heroTitle")}</h1>
+            <p className="mt-1.5 text-sm font-bold text-[#7a5f52]">{L("heroSub")}</p>
+            <div className="mt-3 flex flex-wrap gap-2" aria-hidden>
+              <span className="rounded-full bg-[#d64533] px-3 py-1 text-xs font-black text-white">7/9 · 78% match</span>
+              <span className="rounded-full bg-[#2f7d3b] px-3 py-1 text-xs font-black text-white">No more wastage</span>
+            </div>
+          </div>
         </div>
       </div>
 
