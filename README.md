@@ -733,3 +733,31 @@ pages are in the sitemap with unique SEO titles.
   ingredients, 0 failures; closest new-vs-existing wording similarity 10%).
 - Sitemap regenerated (2,607 URLs) and Developer API snapshot regenerated
   from the public library; private recipes remain excluded from indexing.
+
+## 20 December 2026 — daily batch (+56 unique recipes)
+
+- **Library: 1,263 → 1,319 recipes** (+56 new dishes in
+  `client/src/data/recipes-daily-2026-12-20.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients 1,181 → 1,183 (+2 in
+  `client/src/data/ingredients-world.ts`: prunes and plain biscuit crumbs,
+  with aliases, origin, encyclopedia notes and derived hierarchy/dietary
+  flags).
+- **Rotation**: Portuguese, Hungarian/Czech/Slovak, Nordic,
+  Canadian/Cajun/Hawaiian, Taiwanese, Nepali/Sri Lankan,
+  Burmese/Cambodian/Laotian, Mongolian/Tibetan and Balkan/Turkish kitchens,
+  across 14 courses — mains (19), soups (6), pastries, snacks, breads,
+  breakfast, desserts, drinks, starters, salads, stir-fry, sauces, pancakes
+  and two spice blends.
+- **Uniqueness**: id/title checks against all 1,263 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants.
+- **Dietary**: 28 vegetarian / 28 non-vegetarian; eggless 37, vegan 10,
+  gluten-free 21, dairy-free 28, nut-free 48, mustard-free 53,
+  no-onion-garlic 19 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 56 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `bun scripts/check-copyright.ts` passes (1,319 recipes, 1,183
+  ingredients, 0 failures, no new similarity warnings).
+- Sitemap regenerated (2,665 URLs) and Developer API snapshot regenerated
+  (26 chunk files) from the public library; private recipes remain excluded
+  from indexing.
