@@ -42,12 +42,23 @@ await build({
 //    vars for the tester deployment if you want sitemap URLs to match it.
 mkdirSync(dist, { recursive: true });
 const siteUrl = (process.env.SITE_URL ?? "").replace(/\/$/, "");
-for (const file of ["sitemap.xml", "robots.txt"]) {
+for (const file of ["sitemap.xml", "robots.txt", "og-image.svg"]) {
   const src = join(root, "public", file);
   if (!existsSync(src)) continue;
   let text = readFileSync(src, "utf8");
-  if (siteUrl) text = text.split("https://matchmyfridge.com").join(siteUrl);
+  if (siteUrl) {
+    text = text.split("https://matchmyfridge.com").join(siteUrl);
+    text = text.split("https://matchmyfridge.pages.dev").join(siteUrl);
+  }
   writeFileSync(join(dist, file), text);
+}
+// SEO canonical/OG URLs in index.html follow SITE_URL too, so buying the
+// domain later is one env-var change (SITE_URL=https://matchmyfridge.com).
+if (siteUrl) {
+  const indexPath = join(dist, "index.html");
+  if (existsSync(indexPath)) {
+    writeFileSync(indexPath, readFileSync(indexPath, "utf8").split("https://matchmyfridge.pages.dev").join(siteUrl));
+  }
 }
 
 // 4. _headers (belt-and-braces: the worker also sets these on every reply;

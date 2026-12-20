@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fff6e9"/>
+  <circle cx="1020" cy="90" r="220" fill="#f4c542" opacity="0.35"/>
+  <circle cx="90" cy="560" r="190" fill="#2f7d3b" opacity="0.18"/>
+  <text x="80" y="150" font-family="Georgia, serif" font-size="54" font-weight="bold" fill="#d64533">MatchMyFridge</text>
+  <text x="80" y="260" font-family="Georgia, serif" font-size="76" font-weight="bold" fill="#2b1d16">What should I</text>
+  <text x="80" y="350" font-family="Georgia, serif" font-size="76" font-weight="bold" fill="#2b1d16">cook today?</text>
+  <text x="80" y="435" font-family="Arial, sans-serif" font-size="36" fill="#7a5f52">Cook from what you have. No more wastage.</text>
+  <rect x="80" y="480" width="300" height="64" rx="32" fill="#d64533"/>
+  <text x="230" y="523" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">7/9 · 78% match</text>
+  <rect x="405" y="480" width="430" height="64" rx="32" fill="#2f7d3b"/>
+  <text x="620" y="523" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ffffff" text-anchor="middle">Eggless · Vegan · Gluten-Free</text>
+</svg>

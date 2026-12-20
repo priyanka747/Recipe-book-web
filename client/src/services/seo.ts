@@ -11,8 +11,8 @@ export const SITE_TAGLINE = "What should I cook today? Cook from what you have. 
 export const SITE_DOMAIN = "MatchMyFridge.com";
 export const SITE_TITLE = "MatchMyFridge | What Should I Cook Today? Cook From What You Have";
 export const SITE_DESCRIPTION =
-  "Select ingredients you have and see worldwide recipes ranked by match — like 7/9 ingredients, 78% match. 49 dietary restrictions together: eggless, vegan, gluten-free, dairy-free, nut-free, mustard-free, no onion-garlic and Jain. No more wastage.";
-export const LIBRARY_LAST_MOD = "2026-12-17";
+  "What should I cook today? Select ingredients you have and see 1,200+ worldwide recipes ranked by match — like 7/9 ingredients, 78% match. Eggless, vegan, gluten-free, nut-free, no onion-garlic, Jain and 49 dietary restrictions together. No more wastage.";
+export const LIBRARY_LAST_MOD = "2026-12-19";
 
 function setMeta(name: string, content: string, attr: "name" | "property" = "name") {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`);
@@ -52,6 +52,9 @@ export function applyPageSeo(opts: { title?: string; description?: string; recip
   setMeta("og:title", title, "property");
   setMeta("og:description", description, "property");
   setMeta("og:type", r ? "article" : "website", "property");
+  setMeta("og:url", `${window.location.origin}${window.location.pathname}`, "property");
+  setMeta("og:image", `${window.location.origin}/og-image.svg`, "property");
+  setMeta("twitter:image", `${window.location.origin}/og-image.svg`);
   setMeta("twitter:card", "summary_large_image");
   setMeta("twitter:title", title);
   setMeta("twitter:description", description);
