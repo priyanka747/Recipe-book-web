@@ -825,3 +825,39 @@ pages are in the sitemap with unique SEO titles.
 - Sitemap regenerated (2,781 URLs) and Developer API snapshot regenerated
   (27 chunk files) from the public library; private recipes remain excluded
   from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
+
+## 23 December 2026 — daily batch (+54 unique recipes)
+
+- **Library: 1,434 → 1,488 recipes** (+54 new dishes in
+  `client/src/data/recipes-daily-2026-12-23.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients unchanged at 1,184 (no new
+  catalogue ingredients needed — every ingredient mapped to the existing
+  world catalogue for pill matching).
+- **Rotation**: after the 22 December lean, this batch covers Latin
+  American and Caribbean (Peruvian, Ecuadorian, Bolivian, Paraguayan,
+  Uruguayan, Venezuelan, Guatemalan, Honduran, Nicaraguan, Costa Rican,
+  Panamanian, Cuban, Dominican, Puerto Rican, Jamaican, Trinidadian);
+  African (Ghanaian, Nigerian, Senegalese, Malian, Cameroonian, Congolese,
+  Angolan, Mozambican, Zimbabwean, Zambian, Ugandan, Tanzanian, Rwandan,
+  Sudanese, Eritrean, Somali, Madagascan, Mauritian); and Eastern
+  European, Caucasus and Central Asian (Polish, Ukrainian, Bulgarian,
+  Serbian, Croatian, Slovenian, Albanian, North Macedonian, Moldovan,
+  Belarusian, Lithuanian, Georgian, Armenian, Azerbaijani, Uzbek, Kazakh,
+  Kyrgyz, Tajik) kitchens, across 14 courses — mains (17), sides (6),
+  starters and soups (5 each), desserts, breakfast and drinks (3 each),
+  breads, pancakes, snacks, salads and pastries (2 each), a cake and
+  cookies.
+- **Uniqueness**: id/title checks against all 1,434 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants.
+- **Dietary**: 30 vegetarian / 24 non-vegetarian; eggless 40, vegan 14,
+  gluten-free 35, dairy-free 33, nut-free 45, mustard-free 53,
+  no-onion-garlic 18 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 54 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `bun scripts/check-copyright.ts` passes (1,488 recipes, 1,184
+  ingredients, 0 failures; closest new-recipe wording similarity 11%, no
+  new similarity warnings).
+- Sitemap regenerated (2,835 URLs) and Developer API snapshot regenerated
+  (27 chunk files) from the public library; private recipes remain excluded
+  from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
