@@ -15,6 +15,7 @@ import { DAILY_2026_12_21_RECIPES } from "../data/recipes-daily-2026-12-21";
 import { DAILY_2026_12_22_RECIPES } from "../data/recipes-daily-2026-12-22";
 import { DAILY_2026_12_23_RECIPES } from "../data/recipes-daily-2026-12-23";
 import { DAILY_2026_12_24_RECIPES } from "../data/recipes-daily-2026-12-24";
+import { DAILY_2026_12_25_RECIPES } from "../data/recipes-daily-2026-12-25";
 export { BLEND_RECIPE_BY_INGREDIENT } from "../data/recipes-blends";
 import { deriveDietary } from "./dietary";
 import type { RightsBasis } from "./copyright";
@@ -51,7 +52,7 @@ export interface Recipe {
 }
 
 export const EQUIPMENT = ["Air fryer", "Blender", "Grill", "No-cook", "Oven", "Pressure cooker", "Slow cooker", "Stovetop"];
-export const APP_VERSION = "1.4.0-beta (build 2026-12-24)";
+export const APP_VERSION = "1.4.0-beta (build 2026-12-25)";
 
 /** Derive equipment/spice/budget/cost for library recipes from course, steps and ingredients. */
 export function deriveKitchen(course: string, steps: string[], ingIds: string[], diet: string): { equipment: string[]; spice: string; budget: string; costPerServing: number } {
@@ -127,7 +128,7 @@ export const CUISINE_SEARCH_ALIASES: Record<string, string> = {
   Mughlai: " moghlai mughal royal",
 };
 
-export const LIBRARY: Recipe[] = [...BUILTIN_RECIPES, ...MORE_RECIPES, ...BLEND_RECIPES, ...REGIONAL_RECIPES, ...DAILY_2026_12_17_RECIPES, ...CUISINE_2026_12_17_RECIPES, ...INDIAN_SWEETS_RECIPES, ...DAILY_2026_12_18_RECIPES, ...DAILY_2026_12_19_RECIPES, ...DAILY_2026_12_20_RECIPES, ...DAILY_2026_12_21_RECIPES, ...DAILY_2026_12_22_RECIPES, ...DAILY_2026_12_23_RECIPES, ...DAILY_2026_12_24_RECIPES].map((r) => {
+export const LIBRARY: Recipe[] = [...BUILTIN_RECIPES, ...MORE_RECIPES, ...BLEND_RECIPES, ...REGIONAL_RECIPES, ...DAILY_2026_12_17_RECIPES, ...CUISINE_2026_12_17_RECIPES, ...INDIAN_SWEETS_RECIPES, ...DAILY_2026_12_18_RECIPES, ...DAILY_2026_12_19_RECIPES, ...DAILY_2026_12_20_RECIPES, ...DAILY_2026_12_21_RECIPES, ...DAILY_2026_12_22_RECIPES, ...DAILY_2026_12_23_RECIPES, ...DAILY_2026_12_24_RECIPES, ...DAILY_2026_12_25_RECIPES].map((r) => {
   const dishType = r.dishType ?? deriveDishType(r.title, r.course);
   // Cookies and cakes get their own sections, including older library entries.
   const course = dishType === "Cookies" ? "Cookies"
