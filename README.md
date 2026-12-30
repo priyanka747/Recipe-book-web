@@ -1067,6 +1067,41 @@ pages are in the sitemap with unique SEO titles.
 - Sitemap regenerated (3,159 URLs) and Developer API snapshot regenerated
   (30 chunk files) from the public library; private recipes remain excluded
   from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
-- **GitHub push still pending**: the 27, 28 and 29 December batches are
-  built and verified locally at 1,812 recipes; the live site remains at
-  1,650 until the push succeeds.
+- **GitHub push completed 30 December 2026**: the 27, 28 and 29 December
+  batches were pushed to GitHub (changed files only) before the 30 December
+  batch was added.
+
+## 30 December 2026 — daily batch (+54 unique recipes)
+
+- **Library: 1,812 → 1,866 recipes** (+54 new dishes in
+  `client/src/data/recipes-daily-2026-12-30.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients unchanged at 1,184 (no new
+  catalogue ingredients needed — every ingredient mapped to the existing
+  world catalogue for pill matching).
+- **Rotation**: East and Southeast Asian (Japanese, Korean, Thai,
+  Vietnamese, Filipino, Indonesian, Malaysian, Burmese, Singaporean,
+  Balinese, Cambodian, Laotian, Shanghainese); Mediterranean, Middle
+  Eastern and European (Greek, Turkish, Lebanese, Tunisian, Valencian,
+  Portuguese, Provencal, Dutch, Swedish, Finnish, Irish, Welsh, Austrian,
+  Swiss, Maltese, Cypriot); and North American regional plus global
+  baking, drinks and a spice blend (Acadian, Creole, Southern American,
+  Midwestern, Tex-Mex, Sonoran, Poblano, Hawaiian, Alaskan, Chesapeake,
+  New England, Baja, Canadian), across 15 courses — mains (18), sides (5),
+  drinks, salads and soups (4 each), desserts, breads and cakes (3-4 each),
+  and breakfast, snacks, stir-fry, starters, sauces, baking and a spice
+  blend.
+- **Uniqueness**: id/title checks against all 1,812 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants.
+- **Dietary**: 30 vegetarian / 24 non-vegetarian; eggless 44, vegan 19,
+  gluten-free 29, dairy-free 39, nut-free 38, mustard-free 51,
+  no-onion-garlic 19 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 54 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `npx tsx scripts/check-copyright.ts` passes (1,866 recipes, 1,184
+  ingredients, 0 failures; closest new-recipe wording similarity 7%).
+- Sitemap regenerated (3,213 URLs) and Developer API snapshot regenerated
+  (31 chunk files) from the public library; private recipes remain excluded
+  from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
+- Pushed to GitHub priyanka747/Recipe-book-web (changed files only) for
+  Cloudflare Pages deploy at matchmyfridge.pages.dev.
