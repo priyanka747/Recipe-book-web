@@ -928,3 +928,145 @@ pages are in the sitemap with unique SEO titles.
 - Sitemap regenerated (2,943 URLs) and Developer API snapshot regenerated
   (28 chunk files) from the public library; private recipes remain excluded
   from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
+
+## 26 December 2026 — daily batch (+54 unique recipes)
+
+- **Library: 1,596 → 1,650 recipes** (+54 new dishes in
+  `client/src/data/recipes-daily-2026-12-26.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients unchanged at 1,184 (no new
+  catalogue ingredients needed — every ingredient mapped to the existing
+  world catalogue for pill matching).
+- **Rotation**: after the 25 December lean, this batch covers East and
+  Southeast Asian plus Oceania (Japanese, Korean, Sichuan, Thai, Vietnamese,
+  Filipino, Indonesian, Malaysian, Cambodian, Singaporean, Australian,
+  Fijian); Mediterranean, Middle Eastern and Northern/Western European
+  (Greek, Turkish, Moroccan, Syrian, Spanish, Lebanese, Italian, Provencal,
+  German, Dutch, Belgian, Danish, Swedish, Finnish, Irish, Scottish, Welsh,
+  Basque); and North American regional plus global baking, drinks and blends
+  (Cajun, Creole, Southern US, Tex-Mex, New England, Pacific Northwest,
+  Midwestern, Quebecois, Canadian) kitchens, across 18 courses — mains (17),
+  desserts (5), starters (4), soups, salads, sides, pastries and drinks
+  (3 each), breakfast, stir-fry and cookies (2 each), and a bread, cake,
+  baking, mug cake, pancakes, spice blend and sauce.
+- **Uniqueness**: id/title checks against all 1,596 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants.
+- **Dietary**: 32 vegetarian / 22 non-vegetarian; eggless 41, vegan 15,
+  gluten-free 23, dairy-free 38, nut-free 42, mustard-free 50,
+  no-onion-garlic 22 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 54 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `bun scripts/check-copyright.ts` passes (1,650 recipes, 1,184
+  ingredients, 0 failures; closest new-recipe wording similarity 7%).
+- Sitemap regenerated (2,997 URLs) and Developer API snapshot regenerated
+  (29 chunk files) from the public library; private recipes remain excluded
+  from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
+
+## 27 December 2026 — daily batch (+54 unique recipes)
+
+- **Library: 1,650 → 1,704 recipes** (+54 new dishes in
+  `client/src/data/recipes-daily-2026-12-27.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients unchanged at 1,184 (no new
+  catalogue ingredients needed — every ingredient mapped to the existing
+  world catalogue for pill matching).
+- **Rotation**: after the 26 December lean, this batch covers South Asian
+  regional (Khasi, Manipuri, Naga, Tripuri, Sikkimese, Garhwali, Kumaoni,
+  Bihari, Awadhi, Chettinad, Malabar, Konkani, Sindhi, Parsi, Saraswat);
+  Latin American/Caribbean and African (Nicaraguan, Paraguayan, Uruguayan,
+  Argentine, Dominican, Guyanese, Ivorian, Somali, Mauritian, Nigerian,
+  Costa Rican, Peruvian, Bolivian, Brazilian, Haitian, Trinidadian, Ugandan,
+  Angolan); and Eastern European, Caucasus, Central Asian, Balkan and Baltic
+  plus global baking/blends (Lithuanian, Polish, Croatian, Slovenian,
+  Albanian, Montenegrin, Georgian, Armenian, Turkmen, Mongolian, Latvian,
+  Kazakh, Linzer cookies), across 16 courses — mains (21), soups (6),
+  breads (4), salads, sides and breakfast (3 each), desserts, snacks,
+  drinks and baking (2 each), and a starter, pancakes, pastry, stir-fry,
+  spice blend and cookies.
+- **Uniqueness**: id/title checks against all 1,650 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants.
+- **Dietary**: 30 vegetarian / 24 non-vegetarian; eggless 47, vegan 19,
+  gluten-free 40, dairy-free 40, nut-free 42, mustard-free 47,
+  no-onion-garlic 16 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 54 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `bun scripts/check-copyright.ts` passes (1,704 recipes, 1,184
+  ingredients, 0 failures; closest new-recipe wording similarity 5%).
+- Sitemap regenerated (3,051 URLs) and Developer API snapshot regenerated
+  (29 chunk files) from the public library; private recipes remain excluded
+  from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
+
+## 28 December 2026 — daily batch (+54 unique recipes)
+
+- **Library: 1,704 → 1,758 recipes** (+54 new dishes in
+  `client/src/data/recipes-daily-2026-12-28.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients unchanged at 1,184 (no new
+  catalogue ingredients needed — every ingredient mapped to the existing
+  world catalogue for pill matching).
+- **Rotation**: after the 27 December lean, this batch covers East and
+  Southeast Asian plus Oceania (Okinawan, Hokkaido, Jeju, Busan, Yunnan,
+  Fujian, Hunan, Taiwanese, Isan, Ilocano, Kapampangan, Sundanese, Shan,
+  Singaporean, Sarawak, Maori, Samoan, Tasmanian); Mediterranean, Middle
+  Eastern and Northern/Western European (Sicilian, Puglian, Maltese,
+  Sardinian, Corsican, Catalan, Galician, Alsatian, Swabian, Swedish,
+  Orcadian, Cypriot, Tunisian, Palestinian, Bahraini, Omani); and North
+  American regional plus global baking, drinks and blends (Acadian,
+  Newfoundland, Prince Edward Island, Manitoba Mennonite, Saskatchewan,
+  Ozark, Lowcountry, Gullah, Chesapeake, Pennsylvania Dutch, New Mexican,
+  Sonoran, Baja, Oaxacan, Hawaiian, Alaskan, Mexican tepache, sazon blend),
+  across 15 courses — mains (19), soups (8), breakfast, breads and desserts
+  (4 each), snacks (3), stir-fry, drinks and pastries (2 each), and a salad,
+  baking, cake, side, cookies and spice blend.
+- **Uniqueness**: id/title checks against all 1,704 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants.
+- **Dietary**: 30 vegetarian / 24 non-vegetarian; eggless 35, vegan 16,
+  gluten-free 20, dairy-free 31, nut-free 47, mustard-free 52,
+  no-onion-garlic 24 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 54 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `bun scripts/check-copyright.ts` passes (1,758 recipes, 1,184
+  ingredients, 0 failures; closest new-recipe wording similarity 7%).
+- Sitemap regenerated (3,105 URLs) and Developer API snapshot regenerated
+  (30 chunk files) from the public library; private recipes remain excluded
+  from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
+
+## 29 December 2026 — daily batch (+54 unique recipes)
+
+- **Library: 1,758 → 1,812 recipes** (+54 new dishes in
+  `client/src/data/recipes-daily-2026-12-29.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients unchanged at 1,184 (no new
+  catalogue ingredients needed — every ingredient mapped to the existing
+  world catalogue for pill matching).
+- **Rotation**: after the 28 December lean, this batch rotates back toward
+  the 27 December regions with different specific cuisines and dishes than
+  25–28 December used — South Asian regional (Karnataka, Goan, Maldivian,
+  Bengali, Kerala, Andhra, Gujarati, Hyderabadi, Kashmiri, Afghan, Tibetan,
+  Maharashtrian, Tamil); Latin American/Caribbean and African (Aruban,
+  Antiguan, Saint Lucian, Surinamese, Puerto Rican, Colombian, Venezuelan,
+  Ecuadorian, Cuban, Jamaican, Honduran, Congolese, Rwandan, Zambian,
+  Madagascan, Botswanan, Ghanaian, Cameroonian, Chadian, Sudanese, Malawian,
+  Namibian); and Eastern European, Caucasus, Central Asian and Balkan plus
+  global baking/blends (Kosovar, Chechen, Ossetian, Russian, Moldovan,
+  Belarusian, Czech, Hungarian, Austrian, Swiss, Dutch, Kyrgyz, Uyghur,
+  Circassian, Serbian, Algerian makroud, Somali xawaash, Malian degue, Iraqi
+  samoon), across 17 courses — mains (19), soups and sides (6 each),
+  pastries (4), snacks (3), salads, drinks, baking and breads (2 each), and
+  a breakfast, cake, dessert, pancakes, stir-fry, starter, cookies and spice
+  blend.
+- **Uniqueness**: id/title checks against all 1,758 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants.
+- **Dietary**: 30 vegetarian / 24 non-vegetarian; eggless 45, vegan 13,
+  gluten-free 35, dairy-free 30, nut-free 41, mustard-free 45,
+  no-onion-garlic 18 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 54 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `npx tsx scripts/check-copyright.ts` passes (1,812 recipes, 1,184
+  ingredients, 0 failures; closest new-recipe wording similarity 7%).
+- Sitemap regenerated (3,159 URLs) and Developer API snapshot regenerated
+  (30 chunk files) from the public library; private recipes remain excluded
+  from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
+- **GitHub push still pending**: the 27, 28 and 29 December batches are
+  built and verified locally at 1,812 recipes; the live site remains at
+  1,650 until the push succeeds.
