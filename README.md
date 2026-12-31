@@ -1105,3 +1105,39 @@ pages are in the sitemap with unique SEO titles.
   from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
 - Pushed to GitHub priyanka747/Recipe-book-web (changed files only) for
   Cloudflare Pages deploy at matchmyfridge.pages.dev.
+
+## 31 December 2026 — daily batch (+54 unique recipes)
+
+- **Library: 1,866 → 1,920 recipes** (+54 new dishes in
+  `client/src/data/recipes-daily-2026-12-31.ts`, wired into `LIBRARY` in
+  `client/src/models/recipe.ts`); ingredients unchanged at 1,184 (no new
+  catalogue ingredients needed — every ingredient mapped to the existing
+  world catalogue for pill matching).
+- **Rotation**: South Asian regional (Karnataka, Kerala, Goan, Bengali,
+  Assamese, Manipuri, Khasi, Bhutanese, Nepalese, Newari, Sri Lankan,
+  Afghan, Maldivian); Latin American/Caribbean and African (Peruvian,
+  Ecuadorian, Venezuelan, Brazilian, Chilean, Paraguayan, Bolivian,
+  Mexican, Puerto Rican, Somali, Ghanaian, Malian, Burkinabe, Libyan,
+  Egyptian, Kenyan, Tanzanian, Moroccan, Nigerian, Zambian); and Eastern
+  European, Caucasus and Central Asian (Croatian, Belarusian, Russian,
+  Georgian, Armenian, Azerbaijani, Kazakh, Uzbek, Tatar), across 13
+  courses — mains (25), soups (8), sides (4), breakfast and desserts
+  (3 each), salads, starters and snacks (2 each), and pastries, stir-fry,
+  sauces, drinks and breads.
+- **Uniqueness**: id/title checks against all 1,866 existing recipes and
+  within the batch (0 duplicates); no renamed or near-duplicate variants
+  (a Svanetian salt draft was dropped after finding an existing Svan salt
+  blend, replaced with Ghanaian shito).
+- **Dietary**: 23 vegetarian / 31 non-vegetarian; eggless 45, vegan 9,
+  gluten-free 41, dairy-free 32, nut-free 44, mustard-free 46,
+  no-onion-garlic 10 — derived from ingredients in `dietary.ts`.
+- **Copyright check before adding**: all 54 written in original wording
+  (traditional dish names and plain ingredient facts only, no copied
+  text/headnotes/photos, no brand names in titles, no external source to
+  credit); `npx tsx scripts/check-copyright.ts` passes (1,920 recipes,
+  1,184 ingredients, 0 failures; closest new-recipe wording similarity 9%).
+- Sitemap regenerated (3,267 URLs) and Developer API snapshot regenerated
+  (31 chunk files) from the public library; private recipes remain excluded
+  from indexing. Cloudflare build (`npm run build:cloudflare`) passes.
+- Pushed to GitHub priyanka747/Recipe-book-web (changed files only) for
+  Cloudflare Pages deploy at matchmyfridge.pages.dev.
